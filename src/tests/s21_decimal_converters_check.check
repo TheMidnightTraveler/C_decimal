@@ -1,0 +1,4 @@
+#include "s21_decimal.h"
+
+#test s21__1
+ck_assert_str_eq();
