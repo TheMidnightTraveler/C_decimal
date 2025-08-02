@@ -1,4 +1,19 @@
-#include "s21_decimal.h"
+#include "../s21_decimal.h"
 
 #test s21__1
-ck_assert_str_eq();
+s21_decimal a, b, result, expected;
+s21_set_decimal(&a, 5, 0, 0, 0, 0);    // 5.0
+s21_set_decimal(&b, 3, 0, 0, 0, 0);    // 3.0
+s21_set_decimal(&expected, 8, 0, 0, 0, 0); //8.0
+
+
+//s21_print_decimal(&result); // печатаю, чтобы сравнить результат
+//s21_print_decimal(&expected);
+
+//s21_print_binary(&result);
+//s21_print_binary(&expected);
+
+int status = s21_add(a, b, &result);
+ck_assert_int_eq(status, 0); // Проверка кода возврата
+ck_assert(dec_eq(result, expected)); // Проверка результата
+
