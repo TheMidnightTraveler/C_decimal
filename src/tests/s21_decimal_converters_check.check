@@ -1,4 +1,74 @@
+#include <limits.h>
+
 #include "../s21_decimal.h"
 
 #test s21__1
-ck_assert_str_eq();
+int src = 1;
+s21_decimal result, expected;
+s21_set_null(&result);
+s21_set_decimal(&expected, 1, 0, 0, 0, 0);
+
+int status = s21_from_int_to_decimal(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_dec_eq(result, expected));
+
+#test s21__2
+int src = -1;
+s21_decimal result, expected;
+s21_set_null(&result);
+s21_set_decimal(&expected, 1, 0, 0, 0, 1);
+
+int status = s21_from_int_to_decimal(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_dec_eq(result, expected));
+
+#test s21__3
+int src = INT_MAX;
+s21_decimal result, expected;
+s21_set_null(&result);
+s21_set_decimal(&expected, INT_MAX, 0, 0, 0, 0);
+
+int status = s21_from_int_to_decimal(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_dec_eq(result, expected));
+
+#test s21__4
+int src = INT_MIN;
+s21_decimal result, expected;
+s21_set_null(&result);
+s21_set_decimal(&expected, INT_MIN, 0, 0, 0, 1);
+
+int status = s21_from_int_to_decimal(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_dec_eq(result, expected));
+
+#test s21__5
+int src = 0;
+s21_decimal result, expected;
+s21_set_null(&result);
+s21_set_null(&expected);
+
+int status = s21_from_int_to_decimal(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_dec_eq(result, expected));
+
+#test s21__6
+uint32_t src = UINT_MAX;
+s21_decimal result, expected;
+s21_set_null(&result);
+s21_set_decimal(&expected, 1, 0, 0, 0, 1);
+
+int status = s21_from_int_to_decimal(src, &result);
+
+ck_assert_int_eq(status, 0);
+ck_assert(s21_dec_eq(result, expected));
+
+#test s21__7
+float src = 55.99f;
+s21_decimal result, expected;
+s21_set_null(&result);
+s21_set_decimal(&expected, 55, 0, 0, 0, 0);
+
+int status = s21_from_int_to_decimal(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_dec_eq(result, expected));

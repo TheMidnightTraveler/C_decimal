@@ -1,5 +1,13 @@
 #include "s21_decimal.h"
 
+// Установка переменной к 0
+void s21_set_null(s21_decimal *d) {
+  d->bits[0] = 0;
+  d->bits[1] = 0;
+  d->bits[2] = 0;
+  d->bits[3] = 0;
+}
+
 // Установка значения Decimal
 void s21_set_decimal(s21_decimal *d, int low, int mid, int high, int scale,
                      int sign) {
@@ -7,6 +15,14 @@ void s21_set_decimal(s21_decimal *d, int low, int mid, int high, int scale,
   d->bits[1] = mid;   // Средние 32 бита
   d->bits[2] = high;  // Старшие 32 бита
   d->bits[3] = (scale << 16) | (sign << 31);
+}
+
+// Установка знака
+void s21_set_sign(s21_decimal *d, const int sign) {
+  if (sign != 0 && sign != 1) return;
+
+  d->bits[3] &= ~(1 << 31);  // Обнуляем знак
+  d->bits[3] |= sign << 31;
 }
 
 // Получение знака (0 = положительный, 1 = отрицательный)
