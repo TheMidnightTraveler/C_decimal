@@ -72,5 +72,6 @@ void s21_print_decimal(s21_decimal *d);
 int s21_checking_zeros(s21_decimal value);
 void s21_normalize(s21_decimal *value_1, s21_decimal *value_2);
 void s21_equalize_degree(s21_decimal *value, int slace);
+void s21_decimal_div_by10(s21_decimal *d);
 
 #endif

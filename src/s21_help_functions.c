@@ -124,6 +124,15 @@ void s21_equalize_degree(s21_decimal *value, int slace) {
   printf("ОЖИДАЕМАЯ СТЕПЕНЬ: %d\n", s21_get_scale(value));
 }
 
+void s21_decimal_div_by10(s21_decimal *d) {
+  uint64_t rem = 0;
+  for (int i = 2; i >= 0; --i) {
+    uint64_t cur = (rem << 32) | d->bits[i];
+    d->bits[i] = (uint32_t)(cur / 10);
+    rem = cur % 10;
+  }
+}
+
 // уменьшение степени
 // int s21_reduce_degree(s21_decimal *value, int slace) {
 

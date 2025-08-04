@@ -2,7 +2,7 @@
 
 #include "../s21_decimal.h"
 
-#test s21__1
+#test s21_from_int_to_decimal__1
 int src = 1;
 s21_decimal result, expected;
 s21_set_null(&result);
@@ -12,7 +12,7 @@ int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_dec_eq(result, expected));
 
-#test s21__2
+#test s21_from_int_to_decimal__2
 int src = -1;
 s21_decimal result, expected;
 s21_set_null(&result);
@@ -22,7 +22,7 @@ int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_dec_eq(result, expected));
 
-#test s21__3
+#test s21_from_int_to_decimal__3
 int src = INT_MAX;
 s21_decimal result, expected;
 s21_set_null(&result);
@@ -32,7 +32,7 @@ int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_dec_eq(result, expected));
 
-#test s21__4
+#test s21_from_int_to_decimal__4
 int src = INT_MIN;
 s21_decimal result, expected;
 s21_set_null(&result);
@@ -42,7 +42,7 @@ int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_dec_eq(result, expected));
 
-#test s21__5
+#test s21_from_int_to_decimal__5
 int src = 0;
 s21_decimal result, expected;
 s21_set_null(&result);
@@ -52,7 +52,7 @@ int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_dec_eq(result, expected));
 
-#test s21__6
+#test s21_from_int_to_decimal__6
 uint32_t src = UINT_MAX;
 s21_decimal result, expected;
 s21_set_null(&result);
@@ -63,7 +63,7 @@ int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_dec_eq(result, expected));
 
-#test s21__7
+#test s21_from_int_to_decimal__7
 float src = 55.99f;
 s21_decimal result, expected;
 s21_set_null(&result);
@@ -72,3 +72,135 @@ s21_set_decimal(&expected, 55, 0, 0, 0, 0);
 int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_dec_eq(result, expected));
+
+//////////////// s21_from_decimal_to_int ////////////////
+
+#test s21_from_decimal_to_int__1
+int result;
+s21_decimal src;
+s21_set_decimal(&src, UINT_MAX, 0, 0, 0, 0);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 1);
+
+#test s21_from_decimal_to_int__2
+int result;
+s21_decimal src;
+s21_set_decimal(&src, INT_MAX, 0, 0, 0, 0);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == INT_MAX);
+
+#test s21_from_decimal_to_int__3
+int result;
+s21_decimal src;
+s21_set_decimal(&src, INT_MIN, 0, 0, 0, 1);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == INT_MIN);
+
+#test s21_from_decimal_to_int__4
+int result;
+s21_decimal src;
+s21_set_decimal(&src, (uint32_t)INT_MAX + 1, 0, 0, 0, 0);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 1);
+
+#test s21_from_decimal_to_int__5
+int result;
+s21_decimal src;
+s21_set_decimal(&src, (uint32_t)INT_MAX + 1, 0, 0, 0, 1);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == INT_MIN);
+
+#test s21_from_decimal_to_int__6
+int result;
+s21_decimal src;
+s21_set_decimal(&src, (uint32_t)INT_MIN+1, 0, 0, 0, 1);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 1);
+
+#test s21_from_decimal_to_int__7
+int result;
+s21_decimal src;
+s21_set_decimal(&src, (uint32_t)INT_MIN+1, 0, 0, 1, 1);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == -214748364);
+
+#test s21_from_decimal_to_int__8
+int result;
+s21_decimal src;
+s21_set_decimal(&src, (uint32_t)INT_MIN, 0, 0, 1, 0);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == 214748364);
+
+#test s21_from_decimal_to_int__9
+int result;
+s21_decimal src;
+s21_set_decimal(&src, (uint32_t)INT_MIN, 0, 0, 9, 0);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == 2);
+
+#test s21_from_decimal_to_int__10
+int result;
+s21_decimal src;
+s21_set_decimal(&src, (uint32_t)INT_MIN, 0, 0, 10, 0);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == 0);
+
+#test s21_from_decimal_to_int__11
+int result;
+s21_decimal src;
+s21_set_decimal(&src, (uint32_t)INT_MIN, 0, 0, 10, 1);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == 0);
+
+#test s21_from_decimal_to_int__12
+int result;
+s21_decimal src;
+s21_set_decimal(&src, 0, 1, 0, 0, 0);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 1);
+
+#test s21_from_decimal_to_int__13
+int result;
+s21_decimal src;
+s21_set_decimal(&src, 0, 0, 1, 0, 0);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 1);
+
+#test s21_from_decimal_to_int__14
+int result;
+s21_decimal src;
+s21_set_decimal(&src, 4294967295, 4294967295, 4294967295, 28, 0);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == 7);
+
+#test s21_from_decimal_to_int__15
+int result;
+s21_decimal src;
+s21_set_decimal(&src, 4294967295, 4294967295, 4294967295, 28, 1);
+
+int status = s21_from_decimal_to_int(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == -7);
