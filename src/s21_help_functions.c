@@ -33,9 +33,9 @@ void s21_print_binary(s21_decimal *d) {
 
 // Печать Decimal в читаемом виде
 void s21_print_decimal(s21_decimal *d) {
-    printf("Decimal: %s ", s21_get_sign(d) ? "-" : "+");
-    printf("Mantissa: %u%u%u ", (int)d->bits[2], (int)d->bits[1], (int)d->bits[0]);
-    printf("Scale: 10^%d\n", s21_get_scale(d));
+    printf("_________________________________\nDecimal: %s \n", s21_get_sign(d) ? "-" : "+");
+    printf("Mantissa: %u %u %u \n", (int)d->bits[2], (int)d->bits[1], (int)d->bits[0]);
+    printf("Scale: 10^%d__________________\n", s21_get_scale(d));
 }
 
 // Проверка равенства двух decimal
