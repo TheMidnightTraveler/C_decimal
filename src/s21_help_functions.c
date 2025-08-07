@@ -1,8 +1,7 @@
 #include "s21_decimal.h"
 
-
 // Установка значения Decimal
-void s21_set_decimal(s21_decimal *d, int low, int mid, int high, int scale, int sign) {
+void s21_set_decimal(s21_decimal *d, uint32_t low, uint32_t mid, uint32_t high, int scale, int sign) {
     d->bits[0] = low;   // Младшие 32 бита
     d->bits[1] = mid;   // Средние 32 бита
     d->bits[2] = high;  // Старшие 32 бита
@@ -39,7 +38,7 @@ void s21_print_decimal(s21_decimal *d) {
 }
 
 // Проверка равенства двух decimal
-int dec_eq(s21_decimal a, s21_decimal b) {
+int s21_dec_eq(s21_decimal a, s21_decimal b) {
     int flag = 1;
     for (int i = 0; i < 4 && flag; i++) {
         if (a.bits[i] != b.bits[i]) flag = 0;
@@ -104,17 +103,9 @@ void equalize_degree(s21_decimal *valuе, int slace) {
             carry = (sum >> 31) & 1;
         }
     }
-
-    // устанавливаем новую степень в value
-    // valuе->bits[3] &= ~(0xFF << 16);
-    // unsigned int new = ((s21_get_scale(valuе) + slace)) << 16;
     valuе->bits[3] |= ((s21_get_scale(valuе) + slace)) << 16;
-    printf("ОЖИДАЕМАЯ СТЕПЕНЬ: %d\n", s21_get_scale(valuе));
 }
 
 // уменьшение степени
-int reduce_degree(s21_decimal *valuе, int slace) {
-    
-    // устанавливаем новую степень в value
-    return s21_get_scale(valuе);
-}
+// int reduce_degree(s21_decimal *valuе, int slace) {
+// }

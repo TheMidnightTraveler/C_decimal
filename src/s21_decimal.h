@@ -52,7 +52,7 @@ int s21_negate(s21_decimal value, s21_decimal *result); //  результат �
 
 
 // вспомогательные функции
-void s21_set_decimal(s21_decimal *d, int low, int mid, int high, int scale, int sign);
+void s21_set_decimal(s21_decimal *d, uint32_t low, uint32_t mid, uint32_t high, int scale, int sign);
 int s21_get_sign(s21_decimal *d);
 int s21_get_scale(s21_decimal *d);
 int s21_dec_eq(s21_decimal a, s21_decimal b);
@@ -61,5 +61,6 @@ void s21_print_decimal(s21_decimal *d);
 int s21_checking_zeros(s21_decimal value);
 void s21_normalize(s21_decimal *value_1, s21_decimal *value_2);
 void equalize_degree(s21_decimal *valuе, int slace); 
+void s21_set_null(s21_decimal *d);
 
 #endif

@@ -41,7 +41,7 @@ test_$(NAME_TEST_CONVERTERS):
 
 test_$(NAME_TEST_ARITHMETIC): 
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.check > tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.c
-	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.c  s21_$(NAME_TEST_ARITHMETIC).c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_ARITHMETIC)_check.o
+	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.c  s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_ARITHMETIC)_check.o
 	./s21_decimal_$(NAME_TEST_ARITHMETIC)_check.o
 
 test_$(NAME_TEST_COMPARISON): 
@@ -51,7 +51,7 @@ test_$(NAME_TEST_COMPARISON):
 
 test_$(NAME_TEST_OTHER_FUNCTIONS): 
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.check > tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c
-	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c  s21_$(NAME_TEST_OTHER_FUNCTIONS).c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.o
+	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c  s21_$(NAME_TEST_OTHER_FUNCTIONS).c s21_help_functions.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.o
 	./s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.o
 
 gcov_report: gcov_report_$(NAME_TEST_OTHER_FUNCTIONS)
@@ -68,8 +68,14 @@ gcov_report_$(NAME_TEST_ARITHMETIC): test_$(NAME_TEST_ARITHMETIC)
 gcov_report_$(NAME_TEST_COMPARISON): test_$(NAME_TEST_COMPARISON)
 	lcov -t "$(NAME_TEST_COMPARISON)" -o ./$(NAME_TEST_COMPARISON).info -c -d .
 
-gcov_report_$(NAME_TEST_OTHER_FUNCTIONS): test_$(NAME_TEST_OTHER_FUNCTIONS)
+gcov_report_$(NAME_TEST_OTHER_FUNCTIONS): 
+	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.check > tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c
+	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c  s21_$(NAME_TEST_OTHER_FUNCTIONS).c s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.out
+	./s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.out
 	lcov -t "$(NAME_TEST_OTHER_FUNCTIONS)" -o ./$(NAME_TEST_OTHER_FUNCTIONS).info -c -d .
+	lcov -a $(NAME_TEST_OTHER_FUNCTIONS).info -o total.info
+	genhtml -o report/ total.info
+	open report/index.html
 
 valgrind:
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.check > tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c
