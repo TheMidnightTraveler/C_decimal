@@ -1,3 +1,6 @@
+#include <float.h>
+#include <math.h>
+
 #include "s21_decimal.h"
 
 // Установка переменной к 0
@@ -131,6 +134,35 @@ void s21_decimal_div_by10(s21_decimal *d) {
     d->bits[i] = (uint32_t)(cur / 10);
     rem = cur % 10;
   }
+}
+
+int s21_mul_by10(s21_decimal *d) {
+  uint32_t carry = 0;
+
+  for (int i = 0; i < 3; i++) {
+    uint64_t temp = (uint64_t)d->bits[i] * 10 + carry;
+    carry = (uint32_t)(temp >> 32);
+    d->bits[i] = (uint32_t)temp;
+  }
+
+  return carry > 0;
+}
+
+uint32_t s21_double_banker_round(double d) {
+  uint32_t rounded = 0;
+
+  double whole = floor(d);
+  double fraction = d - whole;
+
+  rounded = (uint32_t)whole;
+  if (fraction > 0.5 + DBL_EPSILON) {
+    rounded++;
+  } else if (fraction >= 0.5 - DBL_EPSILON) {
+    int is_odd = rounded & 1;
+    rounded += is_odd;
+  }
+
+  return rounded;
 }
 
 // уменьшение степени
