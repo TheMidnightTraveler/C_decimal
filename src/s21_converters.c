@@ -19,48 +19,52 @@ int s21_from_int_to_decimal(int src, s21_decimal *dst) {
 }
 
 int s21_from_float_to_decimal(float src, s21_decimal *dst) {
+  int status = 0;
   s21_set_null(dst);
 
   // Проверки src
   float abs_src = fabsf(src);
-  if (abs_src > 0.0f && abs_src < 1e-28f) return 1;
-  if (abs_src >= 7.9228162514264337593543950336e28f) return 1;
-  if (isnan(src) || isinf(src)) return 1;
-  if (src == 0.0f) return 0;
+  if (abs_src > 0.0f && abs_src < 1e-28f) {
+    status = 1;
+  } else if (abs_src >= 7.9228162514264337593543950336e28f) {
+    status = 1;
+  } else if (isnan(src) || isinf(src)) {
+    status = 1;
+  } else if (src != 0.0f) {
+    // Используем double для большей точности
+    double buffer = fabs((double)src);
+    int whole_length = (int)log10(buffer) + 1;
+    int scale = 7 - whole_length;
 
-  // Используем double для большей точности
-  double buffer = fabs((double)src);
-  int whole_length = (int)log10(buffer) + 1;
-  int scale = 7 - whole_length;
+    // Преобразуем buffer в формат 1234567.8.
+    // Если целая часть (whole_length) больше 7, то делим, а если меньше -
+    // умножаем
+    buffer *= pow(10, scale);
 
-  // Преобразуем buffer в формат 1234567.8.
-  // Если целая часть (whole_length) больше 7, то делим, а если меньше -
-  // умножаем
-  buffer *= pow(10, scale);
+    // Т.к. whole_length может быть больше 7, то scale может стать отрицательным
+    // В таком случае scale должен быть равен 0
+    scale = scale < 0 ? 0 : scale;
 
-  // Т.к. whole_length может быть больше 7, то scale может стать отрицательным
-  // В таком случае scale должен быть равен 0
-  scale = scale < 0 ? 0 : scale;
+    uint32_t significant7 = s21_double_banker_round(buffer);
 
-  uint32_t significant7 = s21_double_banker_round(buffer);
+    // Убираем лишние нули после точки
+    while (scale > 0 && significant7 % 10 == 0) {
+      significant7 /= 10.0;
+      scale--;
+    }
 
-  // Убираем лишние нули после точки
-  while (scale > 0 && significant7 % 10 == 0) {
-    significant7 /= 10.0;
-    scale--;
+    dst->bits[0] = significant7;
+
+    // Дописываем нули после значищих цифр, если целая часть больше 7
+    for (int i = 0; i < whole_length - 7; i++) {
+      s21_mul_by10(dst);
+    }
+
+    int sign = src < 0.0f;
+    dst->bits[3] = ((uint32_t)scale << 16) | ((uint32_t)sign << 31);
   }
 
-  dst->bits[0] = significant7;
-
-  // Дописываем нули после значищих цифр, если целая часть больше 7
-  for (int i = 0; i < whole_length - 7; i++) {
-    s21_mul_by10(dst);
-  }
-
-  int sign = src < 0.0f;
-  dst->bits[3] = ((uint32_t)scale << 16) | ((uint32_t)sign << 31);
-
-  return 0;
+  return status;
 }
 
 int s21_from_decimal_to_int(s21_decimal src, int *dst) {
@@ -84,3 +88,5 @@ int s21_from_decimal_to_int(s21_decimal src, int *dst) {
 
   return status;
 }
+
+// int s21_from_decimal_to_float(s21_decimal src, float *dst) { return 0; }
