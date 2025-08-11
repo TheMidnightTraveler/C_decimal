@@ -8,7 +8,7 @@ s21_set_decimal(&expected, 9, 0, 0, 0, 0);
 
 int status = s21_floor(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_floor_2
 s21_decimal value, result, expected;
@@ -18,7 +18,7 @@ s21_set_decimal(&expected, 10, 0, 0, 0, 1);
 
 int status = s21_floor(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_floor_3
 s21_decimal value, result, expected;
@@ -28,7 +28,7 @@ s21_set_decimal(&expected, 792281, 0, 0, 0, 0);
 
 int status = s21_floor(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_floor_4
 s21_decimal value, result, expected;
@@ -38,7 +38,7 @@ s21_set_decimal(&expected, 8, 0, 0, 0, 1);
 
 int status = s21_floor(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_floor_5
 s21_decimal value, result, expected;
@@ -48,7 +48,7 @@ s21_set_decimal(&expected, 694066715, 3133608139, 429496, 0, 1);
 
 int status = s21_floor(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_floor_6
 s21_decimal value, result, expected;
@@ -58,7 +58,7 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 
 int status = s21_floor(value, &result);
 ck_assert_int_eq(status, 1);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 
 
@@ -71,7 +71,7 @@ s21_set_decimal(&expected, 9, 0, 0, 0, 0);
 
 int status = s21_truncate(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_truncate_2
 s21_decimal value, result, expected;
@@ -81,7 +81,7 @@ s21_set_decimal(&expected, 9, 0, 0, 0, 1);
 
 int status = s21_truncate(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_truncate_3
 s21_decimal value, result, expected;
@@ -91,7 +91,7 @@ s21_set_decimal(&expected, 792281, 0, 0, 0, 0);
 
 int status = s21_truncate(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_truncate_4
 s21_decimal value, result, expected;
@@ -101,7 +101,7 @@ s21_set_decimal(&expected, 7, 0, 0, 0, 1);
 
 int status = s21_truncate(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_truncate_5
 s21_decimal value, result, expected;
@@ -111,7 +111,7 @@ s21_set_decimal(&expected, 694066715, 3133608139, 429496, 0, 1);
 
 int status = s21_truncate(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_truncate_6
 s21_decimal value, result, expected;
@@ -121,7 +121,7 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 
 int status = s21_truncate(value, &result);
 ck_assert_int_eq(status, 1);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 
 
@@ -134,7 +134,7 @@ s21_set_decimal(&expected, 10, 0, 0, 0, 0);
 
 int status = s21_round(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_round_2
 s21_decimal value, result, expected;
@@ -144,7 +144,7 @@ s21_set_decimal(&expected, 10, 0, 0, 0, 1);
 
 int status = s21_round(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_round_3
 s21_decimal value, result, expected;
@@ -154,7 +154,7 @@ s21_set_decimal(&expected, 792282, 0, 0, 0, 0);
 
 int status = s21_round(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_round_4
 s21_decimal value, result, expected;
@@ -164,7 +164,7 @@ s21_set_decimal(&expected, 8, 0, 0, 0, 1);
 
 int status = s21_round(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_round_5
 s21_decimal value, result, expected;
@@ -174,7 +174,7 @@ s21_set_decimal(&expected, 694066715, 3133608139, 429496, 0, 1);
 
 int status = s21_round(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_round_6
 s21_decimal value, result, expected;
@@ -184,7 +184,7 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 
 int status = s21_round(value, &result);
 ck_assert_int_eq(status, 1);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_round_7
 s21_decimal value, result, expected;
@@ -194,7 +194,7 @@ s21_set_decimal(&expected, 2369172680, 4154504685, 4294, 0, 1);
 
 int status = s21_round(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 
 
@@ -206,7 +206,7 @@ s21_set_decimal(&expected, 987, 0, 0, 2, 1);
 
 int status = s21_negate(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_negate_2
 s21_decimal value, result, expected;
@@ -216,7 +216,7 @@ s21_set_decimal(&expected, 987, 0, 0, 2, 0);
 
 int status = s21_negate(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_negate_3
 s21_decimal value, result, expected;
@@ -226,7 +226,7 @@ s21_set_decimal(&expected, 4294967295, 4294967295, 4294967295, 23, 1);
 
 int status = s21_negate(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_negate_4
 s21_decimal value, result, expected;
@@ -236,7 +236,7 @@ s21_set_decimal(&expected, 4294967295, 4294967295, 4294967295, 28, 0);
 
 int status = s21_negate(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_negate_5
 s21_decimal value, result, expected;
@@ -246,7 +246,7 @@ s21_set_decimal(&expected, 4294967295, 4294967295, 4294967295, 4, 0);
 
 int status = s21_negate(value, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_negate_6
 s21_decimal value, result, expected;
@@ -256,4 +256,4 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 
 int status = s21_negate(value, &result);
 ck_assert_int_eq(status, 1);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
