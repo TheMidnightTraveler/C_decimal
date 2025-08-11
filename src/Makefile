@@ -36,7 +36,7 @@ test: test_$(NAME_TEST_CONVERTERS) test_$(NAME_TEST_ARITHMETIC) test_$(NAME_TEST
 
 test_$(NAME_TEST_CONVERTERS): 
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.check > tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c
-	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c  s21_$(NAME_TEST_CONVERTERS).c s21_help_functions.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
+	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c  s21_$(NAME_TEST_CONVERTERS).c s21_help_functions.c s21_comparison.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
 	./s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
 
 test_$(NAME_TEST_ARITHMETIC): 

@@ -10,7 +10,7 @@ s21_set_decimal(&expected, 1, 0, 0, 0, 0);
 
 int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_int_to_decimal__2
 int src = -1;
@@ -20,7 +20,7 @@ s21_set_decimal(&expected, 1, 0, 0, 0, 1);
 
 int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_int_to_decimal__3
 int src = INT_MAX;
@@ -30,7 +30,7 @@ s21_set_decimal(&expected, INT_MAX, 0, 0, 0, 0);
 
 int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_int_to_decimal__4
 int src = INT_MIN;
@@ -40,7 +40,7 @@ s21_set_decimal(&expected, INT_MIN, 0, 0, 0, 1);
 
 int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_int_to_decimal__5
 int src = 0;
@@ -50,7 +50,7 @@ s21_set_null(&expected);
 
 int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_int_to_decimal__6
 uint32_t src = UINT_MAX;
@@ -61,7 +61,7 @@ s21_set_decimal(&expected, 1, 0, 0, 0, 1);
 int status = s21_from_int_to_decimal(src, &result);
 
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_int_to_decimal__7
 float src = 55.99f;
@@ -71,7 +71,7 @@ s21_set_decimal(&expected, 55, 0, 0, 0, 0);
 
 int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 /////////////////////////////////////////////////////////
 //////////////// s21_from_decimal_to_int ////////////////
@@ -218,7 +218,7 @@ s21_set_decimal(&expected, 7922816, 0, 0, 6, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__2
 float src = 7922816251426433759354395033.5f;
@@ -227,7 +227,7 @@ s21_set_decimal(&expected, 3489660928, 4166744117, 429496715, 0, 0);    // 79228
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__3
 float src = 70000005.f;
@@ -236,7 +236,7 @@ s21_set_decimal(&expected, 70000010, 0, 0, 0, 0);    // 70000010
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__4
 float src = 7000000.9f;
@@ -245,7 +245,7 @@ s21_set_decimal(&expected, 7000001, 0, 0, 0, 0);    // 70000001
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__5
 float src = 1234.13271238f;
@@ -254,7 +254,7 @@ s21_set_decimal(&expected, 1234133, 0, 0, 3, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__6
 float src = 0.f;
@@ -263,7 +263,7 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__7
 float src = -0.f;
@@ -272,7 +272,7 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__8
 float src = 1.f;
@@ -281,7 +281,7 @@ s21_set_decimal(&expected, 1, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__9
 float src = -1.f;
@@ -290,7 +290,7 @@ s21_set_decimal(&expected, 1, 0, 0, 0, 1);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__10
 float src = 1.1f;
@@ -299,7 +299,7 @@ s21_set_decimal(&expected, 11, 0, 0, 1, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__11
 float src = 1.230000f;
@@ -308,7 +308,7 @@ s21_set_decimal(&expected, 123, 0, 0, 2, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__12
 float src = 3.1415927f;
@@ -317,7 +317,7 @@ s21_set_decimal(&expected, 3141593, 0, 0, 6, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__13
 float src = 1234567.9f;
@@ -326,7 +326,7 @@ s21_set_decimal(&expected, 1234568, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__14
 float src = 1e-28f;
@@ -335,7 +335,7 @@ s21_set_decimal(&expected, 1, 0, 0, 28, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__15
 float src = 5e-29f;
@@ -344,7 +344,7 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 1);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__16
 float src = 7.922815e28f;
@@ -353,7 +353,7 @@ s21_set_decimal(&expected, 1841299456, (uint32_t)-1716393889, (uint32_t)-679, 0,
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__17
 float src = 7.922816e28f;
@@ -362,7 +362,7 @@ s21_set_decimal(&expected, 536870912, (uint32_t)-1282231782, (uint32_t)-137, 0, 
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__18
 float src = 1e29f;
@@ -371,7 +371,7 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 1);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__19
 float src = NAN;
@@ -380,7 +380,7 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 1);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__20
 float src = +INFINITY;
@@ -389,7 +389,7 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 1);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__21
 float src = -INFINITY;
@@ -398,7 +398,7 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 1);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__22
 float src = 92832342342.34f;
@@ -407,7 +407,7 @@ s21_set_decimal(&expected, (uint32_t)-1656940512, 21, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__23
 float src = 1283.0126f;
@@ -416,7 +416,7 @@ s21_set_decimal(&expected, 1283013, 0, 0, 3, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__24
 float src = 1283.1004f;
@@ -425,7 +425,7 @@ s21_set_decimal(&expected, 12831, 0, 0, 1, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__25
 float src = 999999.5f;
@@ -434,7 +434,7 @@ s21_set_decimal(&expected, 9999995, 0, 0, 1, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__26
 float src = 9999999.5f;
@@ -443,7 +443,7 @@ s21_set_decimal(&expected, 10000000, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__27
 float src = 7.92281625e28f;
@@ -452,7 +452,7 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 1);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 #test s21_from_float_to_decimal__28
 float src = 1234566.5f;
@@ -461,7 +461,7 @@ s21_set_decimal(&expected, 1234566, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
-ck_assert(s21_dec_eq(result, expected));
+ck_assert(s21_is_equal(result, expected));
 
 /////////////////////////////////////////////////////////
 /////////////// s21_from_decimal_to_float ///////////////
