@@ -73,7 +73,9 @@ int status = s21_from_int_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_dec_eq(result, expected));
 
+/////////////////////////////////////////////////////////
 //////////////// s21_from_decimal_to_int ////////////////
+/////////////////////////////////////////////////////////
 
 #test s21_from_decimal_to_int__1
 int result;
@@ -205,7 +207,9 @@ int status = s21_from_decimal_to_int(src, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(result == -7);
 
-//////////////// s21_from_decimal_to_int ////////////////
+/////////////////////////////////////////////////////////
+/////////////// s21_from_float_to_decimal ///////////////
+/////////////////////////////////////////////////////////
 
 #test s21_from_float_to_decimal__1
 float src = 7.9228162514264337593543950335f;
@@ -453,8 +457,75 @@ ck_assert(s21_dec_eq(result, expected));
 #test s21_from_float_to_decimal__28
 float src = 1234566.5f;
 s21_decimal result, expected;
-s21_set_decimal(&expected, 1234566, 0, 0, 0, 0); // ожидаем 1234566 (scale=0, sign=0)
+s21_set_decimal(&expected, 1234566, 0, 0, 0, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_dec_eq(result, expected));
+
+/////////////////////////////////////////////////////////
+/////////////// s21_from_decimal_to_float ///////////////
+/////////////////////////////////////////////////////////
+
+#test s21_from_decimal_to_float__1
+float expected = 50.6f, result = 0.0f;
+s21_decimal src;
+s21_set_decimal(&src, 506, 0, 0, 1, 0);
+
+int status = s21_from_decimal_to_float(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == expected);
+
+#test s21_from_decimal_to_float__2
+float expected = -0.0f, result = 0.0f;
+s21_decimal src;
+s21_set_decimal(&src, 0, 0, 0, 0, 1);
+
+int status = s21_from_decimal_to_float(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == expected);
+
+#test s21_from_decimal_to_float__3
+float expected = 79228162514264337593543950335.0f, result = 0.0f;
+s21_decimal src;
+s21_set_decimal(&src, 4294967295, 4294967295, 4294967295, 0, 0);
+
+int status = s21_from_decimal_to_float(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == expected);
+
+#test s21_from_decimal_to_float__4
+float expected = -79228162514264337593543950335.0f, result = 0.0f;
+s21_decimal src;
+s21_set_decimal(&src, 4294967295, 4294967295, 4294967295, 0, 1);
+
+int status = s21_from_decimal_to_float(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == expected);
+
+#test s21_from_decimal_to_float__5
+float expected = 7922816251426433.7593543950335f, result = 0.0f;
+s21_decimal src;
+s21_set_decimal(&src, 4294967295, 4294967295, 4294967295, 13, 0);
+
+int status = s21_from_decimal_to_float(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == expected);
+
+#test s21_from_decimal_to_float__6
+float expected = 1e-28f, result = 0.0f;
+s21_decimal src;
+s21_set_decimal(&src, 1, 0, 0, 28, 0);
+
+int status = s21_from_decimal_to_float(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == expected);
+
+#test s21_from_decimal_to_float__7
+float expected = 1234566.5f, result = 0.0f;
+s21_decimal src;
+s21_set_decimal(&src, 12345665, 0, 0, 1, 0);
+
+int status = s21_from_decimal_to_float(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(result == expected);

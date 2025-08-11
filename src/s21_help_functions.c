@@ -165,6 +165,16 @@ uint32_t s21_double_banker_round(double d) {
   return rounded;
 }
 
+/**
+ * Возвращает биты значения float в формате uint32_t
+ *
+ * Использовал для проверки равенства ожидаемой и результирующей
+ * последовательностей битов
+ *
+ * Можно удалить в финальной версии проекта
+ */
+uint32_t s21_get_float_bit_pattern(const float f) { return *(uint32_t *)&f; }
+
 // уменьшение степени
 // int s21_reduce_degree(s21_decimal *value, int slace) {
 

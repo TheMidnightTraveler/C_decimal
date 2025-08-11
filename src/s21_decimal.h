@@ -75,5 +75,6 @@ void s21_equalize_degree(s21_decimal *value, int slace);
 void s21_decimal_div_by10(s21_decimal *d);
 int s21_mul_by10(s21_decimal *d);
 uint32_t s21_double_banker_round(double d);
+uint32_t s21_get_float_bit_pattern(const float f);
 
 #endif

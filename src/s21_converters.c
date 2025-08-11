@@ -89,4 +89,28 @@ int s21_from_decimal_to_int(s21_decimal src, int *dst) {
   return status;
 }
 
-// int s21_from_decimal_to_float(s21_decimal src, float *dst) { return 0; }
+int s21_from_decimal_to_float(s21_decimal src, float *dst) {
+  int status = 0;
+
+  if (dst == NULL || s21_get_scale(&src) > 28) {
+    status = 1;
+  } else {
+    *dst = 0;
+
+    // Получаем значение мантиссы src и храним это значение в value
+    // Средний и старший биты умножаются на 2^32 и 2^64,
+    // т.к. они начинаются с 32 и 64 битов
+    long double value = (long double)src.bits[0] +
+                        (long double)src.bits[1] * powl(2, 32) +
+                        (long double)src.bits[2] * powl(2, 64);
+
+    // В данный момент value хранит значение без точки.
+    // Поэтому делим value на 10^scale, что поставит точку в нужное месте
+    value /= pow(10, s21_get_scale(&src));
+    value *= s21_get_sign(&src) ? -1 : 1;
+
+    *dst = value;
+  }
+
+  return status;
+}
