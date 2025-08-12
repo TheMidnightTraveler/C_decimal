@@ -76,6 +76,9 @@ gcov_report_$(NAME_TEST_COMPARISON):
 	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c  s21_$(NAME_TEST_COMPARISON).c s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_COMPARISON)_check.out
 	./s21_decimal_$(NAME_TEST_COMPARISON)_check.out
 	lcov -t "$(NAME_TEST_COMPARISON)" -o ./$(NAME_TEST_COMPARISON).info -c -d .
+	lcov -a $(NAME_TEST_COMPARISON).info -o total.info
+	genhtml -o report/ total.info
+	open report/index.html
 
 gcov_report_$(NAME_TEST_OTHER_FUNCTIONS): 
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.check > tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c

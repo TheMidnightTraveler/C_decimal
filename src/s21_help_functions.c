@@ -83,13 +83,15 @@ void s21_normalize(s21_decimal *valuе_1, s21_decimal *valuе_2) {
     }
     int slace = slace1 - slace2;
     if (slace > 0) {
+        // printf("1\n");
         // увеличиваем степень valuе_2 чтобы уравнять
-        for (int t = 0; t < slace; t++) s21_mul_by10(valuе_2);
-        s21_set_scale(valuе_2, (s21_get_scale(valuе_2) + slace));
+        for (int t = 0; t < abs(slace); t++) s21_mul_by10(valuе_2);
+        s21_set_scale(valuе_2, (s21_get_scale(valuе_2) + abs(slace)));
     } else {
+        // printf("2\n");
         // увеличиваем степень valuе_1 чтобы уравнять
-        for (int t = 0; t < slace; t++) s21_mul_by10(valuе_1);
-        s21_set_scale(valuе_1, (s21_get_scale(valuе_1) + slace));
+        for (int t = 0; t < abs(slace); t++) s21_mul_by10(valuе_1);\
+        s21_set_scale(valuе_1, (s21_get_scale(valuе_1) + abs(slace)));
     }
 }
 

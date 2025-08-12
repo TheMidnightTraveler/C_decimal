@@ -2,10 +2,9 @@
 
 int s21_floor(s21_decimal value, s21_decimal *result) { // в сторону отрицательной бесконечности
     int output = 0;
-    
-    if (result == NULL) {
-        output = 1;
-    } else if (s21_correct_decimal(&value)) { 
+    s21_set_null(result);
+
+    if (s21_correct_decimal(&value)) { 
         output = 1;
     } else {
         int scale = s21_get_scale(&value);
@@ -28,10 +27,9 @@ int s21_floor(s21_decimal value, s21_decimal *result) { // в сторону о�
 
 int s21_truncate(s21_decimal value, s21_decimal *result) { // Возвращает целые цифры (доходит до скейла == 0)
     int output = 0;
-
-    if (result == NULL) {
-        output = 1;
-    } else if (s21_correct_decimal(&value)) { 
+    s21_set_null(result);
+    
+    if (s21_correct_decimal(&value)) { 
         output = 1;
     } else {
         int scale = s21_get_scale(&value);
@@ -46,10 +44,9 @@ int s21_truncate(s21_decimal value, s21_decimal *result) { // Возвращае
 
 int s21_negate(s21_decimal value, s21_decimal *result) { //  результат умножения указанного Decimal на -1
     int output = 0;
+    s21_set_null(result);
 
-    if (result == NULL) {
-        output = 1;
-    } else if (s21_correct_decimal(&value)) { 
+    if (s21_correct_decimal(&value)) { 
         output = 1;
     } else {
         int sign = s21_get_sign(&value);
@@ -62,10 +59,9 @@ int s21_negate(s21_decimal value, s21_decimal *result) { //  результат 
 
 int s21_round(s21_decimal value, s21_decimal *result) { // до ближайшего целого числа
     int output = 0;
-    
-    if (result == NULL) {
-        output = 1;
-    } else if (s21_correct_decimal(&value)) { 
+    s21_set_null(result);
+
+    if (s21_correct_decimal(&value)) { 
         output = 1;
     } else {
         int scale = s21_get_scale(&value);

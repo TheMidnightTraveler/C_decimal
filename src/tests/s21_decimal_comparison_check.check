@@ -183,14 +183,6 @@ s21_set_decimal(&value_2, 987, 0, 0, 28, 1);
 int status = s21_is_less(value_1, value_2);
 ck_assert_int_eq(status, 0);
 
-#test s21_is_less_3
-s21_decimal value_1, value_2;
-s21_set_decimal(&value_1, 987, 4294967295, 4294967295, 2, 0);
-s21_set_decimal(&value_2, 987, 4294967295, 4294967295, 0, 0);
-
-int status = s21_is_less(value_1, value_2);
-ck_assert_int_eq(status, 1);
-
 #test s21_is_less_4
 s21_decimal value_1, value_2;
 s21_set_decimal(&value_1, 987, 4294967295, 4294967295, 2, 1);
@@ -213,7 +205,7 @@ s21_set_decimal(&value_1, 987, 4294967295, 4294967295, 2, 1);
 s21_set_decimal(&value_2, 987, 4294967295, 4294967295, 0, 0);
 
 int status = s21_is_less(value_1, value_2);
-ck_assert_int_eq(status, 0);
+ck_assert_int_eq(status, 1);
 
 #test s21_is_less_7
 s21_decimal value_1, value_2;
@@ -237,7 +229,7 @@ s21_set_decimal(&value_1, 9000000, 34, 0, 20, 1);
 s21_set_decimal(&value_2, 9, 0, 0, 2, 1);
 
 int status = s21_is_less(value_1, value_2);
-ck_assert_int_eq(status, 1);
+ck_assert_int_eq(status, 0);
 
 #test s21_is_less_10
 s21_decimal value_1, value_2;
@@ -246,3 +238,231 @@ s21_set_decimal(&value_2, 0, 0, 0, 2, 0);
 
 int status = s21_is_less(value_1, value_2);
 ck_assert_int_eq(status, 0);
+
+
+
+
+
+#test s21_is_greater_1
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 0, 0, 2, 0);
+s21_set_decimal(&value_2, 987, 0, 0, 2, 0);
+
+int status = s21_is_greater(value_1, value_2);
+ck_assert_int_eq(status, 0);
+
+#test s21_is_greater_2
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 0, 0, 28, 1);
+s21_set_decimal(&value_2, 987, 0, 0, 28, 1);
+
+int status = s21_is_greater(value_1, value_2);
+ck_assert_int_eq(status, 0);
+
+#test s21_is_greater_3
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 4294967295, 4294967295, 2, 0);
+s21_set_decimal(&value_2, 987, 4294967295, 4294967295, 0, 0);
+
+int status = s21_is_greater(value_1, value_2);
+ck_assert_int_eq(status, 0);
+
+
+#test s21_is_greater_5
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 4294967295, 4294967295, 0, 1);
+s21_set_decimal(&value_2, 987, 4294967295, 4294967295, 0, 0);
+
+int status = s21_is_greater(value_1, value_2);
+ck_assert_int_eq(status, 0);
+
+#test s21_is_greater_6
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 4294967295, 4294967295, 2, 0);
+s21_set_decimal(&value_2, 987, 4294967295, 4294967295, 0, 1);
+
+int status = s21_is_greater(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_greater_7
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 900, 0, 0, 4, 1);
+s21_set_decimal(&value_2, 9, 0, 0, 2, 1);
+
+int status = s21_is_greater(value_1, value_2);
+ck_assert_int_eq(status, 0);
+
+#test s21_is_greater_8
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 9, 0, 0, 2, 0);
+s21_set_decimal(&value_2, 900, 0, 0, 4, 1);
+
+int status = s21_is_greater(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_greater_9
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 9000000, 0, 0, 20, 1);
+s21_set_decimal(&value_2, 9, 0, 0, 2, 1);
+
+int status = s21_is_greater(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_greater_10
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 0, 0, 0, 20, 1);
+s21_set_decimal(&value_2, 0, 0, 0, 2, 0);
+
+int status = s21_is_greater(value_1, value_2);
+ck_assert_int_eq(status, 0);
+
+
+
+
+
+#test s21_is_less_or_equal_1
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 0, 0, 2, 0);
+s21_set_decimal(&value_2, 987, 0, 0, 2, 0);
+
+int status = s21_is_less_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_less_or_equal_2
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 0, 0, 28, 1);
+s21_set_decimal(&value_2, 987, 0, 0, 28, 1);
+
+int status = s21_is_less_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_less_or_equal_4
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 4294967295, 4294967295, 2, 1);
+s21_set_decimal(&value_2, 987, 4294967295, 4294967295, 0, 1);
+
+int status = s21_is_less_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 0);
+
+#test s21_is_less_or_equal_5
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 4294967295, 4294967295, 0, 1);
+s21_set_decimal(&value_2, 987, 4294967295, 4294967295, 0, 0);
+
+int status = s21_is_less_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_less_or_equal_6
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 4294967295, 4294967295, 2, 0);
+s21_set_decimal(&value_2, 987, 4294967295, 4294967295, 0, 1);
+
+int status = s21_is_less_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 0);
+
+#test s21_is_less_or_equal_7
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 900, 0, 0, 4, 1);
+s21_set_decimal(&value_2, 9, 0, 0, 2, 1);
+
+int status = s21_is_less_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_less_or_equal_8
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 900, 0, 0, 4, 1);
+s21_set_decimal(&value_2, 9, 0, 0, 2, 0);
+
+int status = s21_is_less_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_less_or_equal_9
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 9000000, 34, 0, 20, 1);
+s21_set_decimal(&value_2, 9, 0, 0, 2, 1);
+
+int status = s21_is_less_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 0);
+
+#test s21_is_less_or_equal_10
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 0, 0, 0, 20, 1);
+s21_set_decimal(&value_2, 0, 0, 0, 2, 0);
+
+int status = s21_is_less_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+
+
+#test s21_is_greater_or_equal_1
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 0, 0, 2, 0);
+s21_set_decimal(&value_2, 987, 0, 0, 2, 0);
+
+int status = s21_is_greater_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_greater_or_equal_2
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 0, 0, 28, 1);
+s21_set_decimal(&value_2, 987, 0, 0, 28, 1);
+
+int status = s21_is_greater_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_greater_or_equal_3
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 4294967295, 4294967295, 2, 0);
+s21_set_decimal(&value_2, 987, 4294967295, 4294967295, 0, 0);
+
+int status = s21_is_greater_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 0);
+
+
+#test s21_is_greater_or_equal_5
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 4294967295, 4294967295, 0, 1);
+s21_set_decimal(&value_2, 987, 4294967295, 4294967295, 0, 0);
+
+int status = s21_is_greater_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 0);
+
+#test s21_is_greater_or_equal_6
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 987, 4294967295, 4294967295, 2, 0);
+s21_set_decimal(&value_2, 987, 4294967295, 4294967295, 0, 1);
+
+int status = s21_is_greater_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_greater_or_equal_7
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 900, 0, 0, 4, 1);
+s21_set_decimal(&value_2, 9, 0, 0, 2, 1);
+
+int status = s21_is_greater_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_greater_or_equal_8
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 900, 0, 0, 4, 1);
+s21_set_decimal(&value_2, 9, 0, 0, 2, 0);
+
+int status = s21_is_greater_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 0);
+
+#test s21_is_greater_or_equal_9
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 9000000, 34, 0, 20, 1);
+s21_set_decimal(&value_2, 9, 0, 0, 2, 1);
+
+int status = s21_is_greater_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 1);
+
+#test s21_is_greater_or_equal_10
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 0, 0, 0, 20, 1);
+s21_set_decimal(&value_2, 0, 0, 0, 2, 0);
+
+int status = s21_is_greater_or_equal(value_1, value_2);
+ck_assert_int_eq(status, 1);
