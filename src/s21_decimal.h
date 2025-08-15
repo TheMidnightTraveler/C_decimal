@@ -73,4 +73,5 @@ uint32_t s21_double_banker_round(double d);
 int s21_correct_decimal(s21_decimal *value);
 int s21_decimal_get_last_number(s21_decimal *d);
 
+void s21_normalize_add_and_sub(s21_decimal *valuе_1, s21_decimal *valuе_2);
 #endif

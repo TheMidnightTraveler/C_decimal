@@ -4,7 +4,7 @@ int s21_floor(s21_decimal value, s21_decimal *result) { // в сторону о�
     int output = 0;
     s21_set_null(result);
 
-    if (s21_correct_decimal(&value)) { 
+    if (!s21_correct_decimal(&value)) { 
         output = 1;
     } else {
         int scale = s21_get_scale(&value);
@@ -29,7 +29,7 @@ int s21_truncate(s21_decimal value, s21_decimal *result) { // Возвращае
     int output = 0;
     s21_set_null(result);
     
-    if (s21_correct_decimal(&value)) { 
+    if (!s21_correct_decimal(&value)) { 
         output = 1;
     } else {
         int scale = s21_get_scale(&value);
@@ -46,7 +46,7 @@ int s21_negate(s21_decimal value, s21_decimal *result) { //  результат 
     int output = 0;
     s21_set_null(result);
 
-    if (s21_correct_decimal(&value)) { 
+    if (!s21_correct_decimal(&value)) { 
         output = 1;
     } else {
         int sign = s21_get_sign(&value);
@@ -61,7 +61,7 @@ int s21_round(s21_decimal value, s21_decimal *result) { // до ближайше
     int output = 0;
     s21_set_null(result);
 
-    if (s21_correct_decimal(&value)) { 
+    if (!s21_correct_decimal(&value)) { 
         output = 1;
     } else {
         int scale = s21_get_scale(&value);

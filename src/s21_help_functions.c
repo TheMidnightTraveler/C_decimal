@@ -69,8 +69,20 @@ int s21_checking_zeros(s21_decimal value) {
     return result;
 }
 
-// выравнивание степеней 
-// после уравниваем до большей степени (максимум 28)
+
+// выравнивание степеней для сложения и вычитания там просто уменьшить количество знаков после запятой и это делается изменением scale
+void s21_normalize_add_and_sub(s21_decimal *valuе_1, s21_decimal *valuе_2) {
+    int scale1 = s21_get_scale(valuе_1); // степень
+    int scale2 = s21_get_scale(valuе_2); // степень
+
+    int scale = scale1 - scale2; //
+    if (scale > 0) {
+        s21_set_scale(valuе_1, (s21_get_scale(valuе_1) - abs(scale)));
+    } else {
+        s21_set_scale(valuе_2, (s21_get_scale(valuе_2) - abs(scale)));
+    }
+}
+
 void s21_normalize(s21_decimal *valuе_1, s21_decimal *valuе_2) {
     int slace1 = s21_get_scale(valuе_1); // степень
     int slace2 = s21_get_scale(valuе_2); // степень
@@ -94,6 +106,7 @@ void s21_normalize(s21_decimal *valuе_1, s21_decimal *valuе_2) {
         s21_set_scale(valuе_1, (s21_get_scale(valuе_1) + abs(slace)));
     }
 }
+
 
 // деление на 10 
 int s21_decimal_div_by10(s21_decimal *d) {
@@ -137,9 +150,11 @@ uint32_t s21_double_banker_round(double d) {
   return rounded;
 }
 
-// проверка на корректность степени у s21_decimal
+// проверка на корректность степени и знака у s21_decimal
 int s21_correct_decimal(s21_decimal *value) {
-    return s21_get_scale(value) > 28;
+    int scale = s21_get_scale(value);
+    int sign = s21_get_sign(value);
+    return scale < 29 && scale >= 0 && (sign == 0 || sign == 1);
 }
 
 // возвращает последнюю цифру числа
@@ -151,7 +166,3 @@ int s21_decimal_get_last_number(s21_decimal *d) {
     }
     return (int)rem;
 }
-
-// уменьшение степени
-// int reduce_degree(s21_decimal *valuе, int slace) {
-// }

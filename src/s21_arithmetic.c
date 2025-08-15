@@ -1,7 +1,21 @@
 #include "s21_decimal.h"
+
+// int main() {
+//     s21_decimal a, b, result, expected;
+//     s21_set_decimal(&a, 5603, 0, 0, 10, 0);
+//     s21_set_decimal(&b, 3, 0, 0, 2, 0);
+//     int status = s21_add(a, b, &result);
+
+//     printf("status = %d\n", status);
+//     s21_print_decimal(&result);
+//     return 0;
+// }
+
 int s21_add(s21_decimal value_1, s21_decimal value_2,
             s21_decimal *result) {  // +
   int error_code = 0;               // код ошибки
+
+//   s21_normalize_add_and_sub(&value_1, &value_2); // в этом месте нужна функция для выравнивания степни
   int sign1 = s21_get_sign(&value_1),
       sign2 = s21_get_sign(&value_2);  // получаем знаки
 
@@ -40,6 +54,8 @@ int s21_add(s21_decimal value_1, s21_decimal value_2,
 int s21_sub(s21_decimal value_1, s21_decimal value_2,
             s21_decimal *result) {  // -
   int error_code = 0;
+  //   s21_normalize_add_and_sub(&value_1, &value_2); // в этом месте нужна функция для выравнивания степни
+
   int sign1 = s21_get_sign(&value_1), sign2 = s21_get_sign(&value_2);
 
   // Получаем масштабы
@@ -140,7 +156,7 @@ int s21_div(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) { // 
         }
       }
     }
-    printf("div = %ld remain = %ld\n",div, remain);
+    // printf("div = %ld remain = %ld\n",div, remain);
 
     // for (int i = 0; i < 5; i++) {
     //   temp[i + 1] += temp[i] >> 32;
