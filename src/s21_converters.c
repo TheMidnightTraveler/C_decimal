@@ -1,7 +1,63 @@
-#include <limits.h>
-#include <math.h>
-
 #include "s21_decimal.h"
+
+// 0 — OK;
+// 1 — ошибка конвертации.
+
+// int main() {
+
+//     //             из дец в инт
+//     // s21_decimal a;
+//     // s21_set_decimal(&a, 3400, 0, 0, 2, 0);
+//     // int result = 0;
+//     // int status = s21_from_decimal_to_int(a, &result);
+//     // int expected = 34;
+
+//     // printf("status = %d\n", status);
+//     // printf("result = %d\nexpected = %d\n", result, expected);
+
+
+//     //              из инта в дец
+//     // s21_decimal result, expected;
+//     // s21_set_null(&result);
+//     // int number = -(INT_MAX - 7);
+//     // int status = s21_from_int_to_decimal(number, &result);
+//     // s21_set_decimal(&expected, INT_MAX - 7, 0, 0, 0, 1);
+
+//     // printf("status = %d\n", status);
+//     // printf("result:\n");
+//     // s21_print_decimal(&result);
+//     // printf("expected:\n");
+//     // s21_print_decimal(&expected);
+
+
+//                 //  из float в дец
+//     s21_decimal result, expected;
+//     s21_set_null(&result);
+//     float number = 0.012345678;
+//     int status = s21_from_float_to_decimal(number, &result);
+//     s21_set_decimal(&expected, 123456789, 0, 0, 3, 0);
+
+//     printf("status = %d\n", status);
+//     printf("result:\n");
+//     s21_print_decimal(&result);
+//     printf("expected:\n");
+//     s21_print_decimal(&expected);
+
+
+
+//     //              из дец в флоат
+//     // s21_decimal a;
+//     // s21_set_decimal(&a, 123456789, 0, 0, 3, 0);
+//     // float number = 0;
+//     // int status = s21_from_decimal_to_float(a, &number);
+//     // float expected = 123456.789;
+
+//     // printf("status = %d\n", status);
+//     // printf("number = %f\nexpected = %f\n", number, expected);
+
+
+//     return 0;
+// }
 
 int s21_from_int_to_decimal(int src, s21_decimal *dst) {
   s21_set_null(dst);
@@ -46,7 +102,6 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst) {
     scale = scale < 0 ? 0 : scale;
 
     uint32_t significant7 = s21_double_banker_round(buffer);
-
     // Убираем лишние нули после точки
     while (scale > 0 && significant7 % 10 == 0) {
       significant7 /= 10.0;
@@ -76,8 +131,8 @@ int s21_from_decimal_to_int(s21_decimal src, int *dst) {
     s21_decimal_div_by10(&src);
   }
 
-  // При положительном src, whole будет ограничен INT_MAX
-  // При отрицательном - |INT_MIN|
+  // При положительном src, whole будет ограничен INT_MAX (2147483647)
+  // При отрицательном - |INT_MIN| (-2147483648)
   uint32_t limit = s21_get_sign(&src) ? INT_MIN : INT_MAX;
   uint32_t whole = src.bits[0];
   if (whole > limit || src.bits[1] != 0 || src.bits[2] != 0) {

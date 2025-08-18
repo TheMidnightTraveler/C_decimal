@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <float.h>
 #include <math.h>
+#include <limits.h>
 
 #define MAX_UINT32_T 4294967295
 
@@ -73,5 +74,9 @@ uint32_t s21_double_banker_round(double d);
 int s21_correct_decimal(s21_decimal *value);
 int s21_decimal_get_last_number(s21_decimal *d);
 
-void s21_normalize_add_and_sub(s21_decimal *valuе_1, s21_decimal *valuе_2);
+void s21_long_div(s21_decimal dividend, s21_decimal divisor,
+                  s21_decimal *result, int scale1, int scale2,
+                  int *scale_diff);
+void s21_left_shift(s21_decimal *d);
+// void s21_normalize_add_and_sub(s21_decimal *valuе_1, s21_decimal *valuе_2);
 #endif

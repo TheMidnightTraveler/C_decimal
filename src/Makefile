@@ -1,7 +1,7 @@
 CC = gcc
 CFFLAGS = -Wall -Werror -Wextra -std=c11
 OS = $(shell uname -s)
-NAME_TEST_CONVERTERS = сonverters
+NAME_TEST_CONVERTERS = converters
 NAME_TEST_ARITHMETIC = arithmetic
 NAME_TEST_COMPARISON = comparison
 NAME_TEST_OTHER_FUNCTIONS = other_functions
@@ -32,12 +32,13 @@ clean:
 	rm -rf report
 	rm -rf tests/*.c
 
-test: test_$(NAME_TEST_CONVERTERS) test_$(NAME_TEST_ARITHMETIC) test_$(NAME_TEST_COMPARISON) test_$(NAME_TEST_OTHER_FUNCTIONS)
+test: test_$(NAME_TEST_CONVERTERS)  test_$(NAME_TEST_COMPARISON) test_$(NAME_TEST_OTHER_FUNCTIONS) test_$(NAME_TEST_ARITHMETIC)
 
 test_$(NAME_TEST_CONVERTERS): 
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.check > tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c
 	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c  s21_$(NAME_TEST_CONVERTERS).c s21_help_functions.c  s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
 	./s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
+
 
 test_$(NAME_TEST_ARITHMETIC): 
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.check > tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.c
@@ -61,13 +62,13 @@ gcov_report: gcov_report_$(NAME_TEST_ARITHMETIC) gcov_report_$(NAME_TEST_CONVERT
 
 gcov_report_$(NAME_TEST_CONVERTERS):
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.check > tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c
-	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c  s21_$(NAME_TEST_CONVERTERS).c s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_CONVERTERS)_check.out
+	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c  s21_$(NAME_TEST_CONVERTERS).c s21_$(NAME_TEST_COMPARISON).c  s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_CONVERTERS)_check.out
 	./s21_decimal_$(NAME_TEST_CONVERTERS)_check.out
 	lcov -t "$(NAME_TEST_CONVERTERS)" -o ./$(NAME_TEST_CONVERTERS).info -c -d .
 
 gcov_report_$(NAME_TEST_ARITHMETIC):
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.check > tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.c
-	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.c  s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_ARITHMETIC)_check.out
+	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.c  s21_$(NAME_TEST_ARITHMETIC).c s21_$(NAME_TEST_COMPARISON).c  s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_ARITHMETIC)_check.out
 	./s21_decimal_$(NAME_TEST_ARITHMETIC)_check.out
 	lcov -t "$(NAME_TEST_ARITHMETIC)" -o ./$(NAME_TEST_ARITHMETIC).info -c -d .
 
@@ -76,13 +77,14 @@ gcov_report_$(NAME_TEST_COMPARISON):
 	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c  s21_$(NAME_TEST_COMPARISON).c s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_COMPARISON)_check.out
 	./s21_decimal_$(NAME_TEST_COMPARISON)_check.out
 	lcov -t "$(NAME_TEST_COMPARISON)" -o ./$(NAME_TEST_COMPARISON).info -c -d .
-	lcov -a $(NAME_TEST_COMPARISON).info -o total.info
-	genhtml -o report/ total.info
-	open report/index.html
+# 	если отдельно хочется проверить файл на покрытие, строки ниже раскомментировать можно
+# 	lcov -a $(NAME_TEST_COMPARISON).info -o total.info
+# 	genhtml -o report/ total.info
+# 	open report/index.html
 
 gcov_report_$(NAME_TEST_OTHER_FUNCTIONS): 
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.check > tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c
-	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c  s21_$(NAME_TEST_OTHER_FUNCTIONS).c s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.out
+	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c  s21_$(NAME_TEST_OTHER_FUNCTIONS).c s21_help_functions.c  s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.out
 	./s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.out
 	lcov -t "$(NAME_TEST_OTHER_FUNCTIONS)" -o ./$(NAME_TEST_OTHER_FUNCTIONS).info -c -d .
 

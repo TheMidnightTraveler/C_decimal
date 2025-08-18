@@ -40,11 +40,6 @@ int s21_is_less(s21_decimal value_1, s21_decimal value_2) {  // <
             result = 1;
         } else if (scale1 == scale2) {
         // если оба числа положительные
-        // s21_normalize(&value_1, &value_2);
-
-        // s21_print_decimal(&value_1);
-        // s21_print_decimal(&value_2);
-
             for (int i = 2; i >= 0 && result; i--) {
                 if (value_1.bits[i] > value_2.bits[i]) result = 0;
             }
@@ -56,11 +51,6 @@ int s21_is_less(s21_decimal value_1, s21_decimal value_2) {  // <
         } else if (scale1 > scale2) {
             result = 0;
         } else if (scale1 == scale2) {
-        // s21_normalize(&value_1, &value_2);
-
-        // s21_print_decimal(&value_1);
-        // s21_print_decimal(&value_2);
-
             for (int i = 2; i >= 0 && result; i--) {
                 if (value_1.bits[i] < value_2.bits[i]) result = 0;
             }

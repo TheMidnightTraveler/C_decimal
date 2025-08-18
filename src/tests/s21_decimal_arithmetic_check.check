@@ -19,8 +19,7 @@ ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
 
 #test s21__3
-s21_decimal max = {
-        .bits = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0}};
+s21_decimal max = {.bits = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0}};
 s21_decimal a = {{1, 0, 0, 0}};
 s21_decimal result;
 int status = s21_add(max, a, &result);
@@ -45,18 +44,17 @@ ck_assert(s21_is_equal(result, expected));
 ck_assert_int_eq(status, 0);
 
 #test s21__6
-s21_decimal min = {
-        .bits = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x80000000}};
-s21_decimal a = {{1, 0, 0,0x80000000}};
+s21_decimal min = {.bits = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x80000000}};
+s21_decimal a = {{1, 0, 0, 0x80000000}};
 s21_decimal result;
 int status = s21_add(min, a, &result);
 ck_assert_int_eq(status, 2);
 
 #test s21__7
 s21_decimal a, b, result, expected;
-s21_set_decimal(&a, 5, 0, 0, 0, 1);    
-s21_set_decimal(&b, 3, 0, 0, 0, 1);    
-s21_set_decimal(&expected, 2, 0, 0, 0, 1); 
+s21_set_decimal(&a, 5, 0, 0, 0, 1);
+s21_set_decimal(&b, 3, 0, 0, 0, 1);
+s21_set_decimal(&expected, 2, 0, 0, 0, 1);
 int status = s21_sub(a, b, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
@@ -65,7 +63,7 @@ ck_assert(s21_is_equal(result, expected));
 s21_decimal a, b, result, expected;
 s21_set_decimal(&a, 5, 0, 0, 0, 1);
 s21_set_decimal(&b, 3, 0, 0, 0, 0);
-s21_set_decimal(&expected, 8, 0, 0, 0, 1); 
+s21_set_decimal(&expected, 8, 0, 0, 0, 1);
 int status = s21_sub(a, b, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
@@ -74,7 +72,7 @@ ck_assert(s21_is_equal(result, expected));
 s21_decimal a, b, result, expected;
 s21_set_decimal(&a, 5, 0, 0, 0, 0);
 s21_set_decimal(&b, 3, 0, 0, 0, 0);
-s21_set_decimal(&expected, 2, 0, 0, 0, 0); 
+s21_set_decimal(&expected, 2, 0, 0, 0, 0);
 int status = s21_sub(a, b, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
@@ -83,7 +81,7 @@ ck_assert(s21_is_equal(result, expected));
 s21_decimal a, b, result, expected;
 s21_set_decimal(&a, 3, 0, 0, 0, 0);
 s21_set_decimal(&b, 5, 0, 0, 0, 0);
-s21_set_decimal(&expected, 2, 0, 0, 0, 1); 
+s21_set_decimal(&expected, 2, 0, 0, 0, 1);
 int status = s21_sub(a, b, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
@@ -92,22 +90,20 @@ ck_assert(s21_is_equal(result, expected));
 s21_decimal a, b, result, expected;
 s21_set_decimal(&a, 3, 0, 0, 0, 0);
 s21_set_decimal(&b, 5, 0, 0, 0, 1);
-s21_set_decimal(&expected, 8, 0, 0, 0, 0); 
+s21_set_decimal(&expected, 8, 0, 0, 0, 0);
 int status = s21_sub(a, b, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
 
 #test s21__12
-s21_decimal max = {
-        .bits = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0}};
+s21_decimal max = {.bits = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0}};
 s21_decimal a = {{1, 0, 0, 0x80000000}};
 s21_decimal result;
 int status = s21_sub(max, a, &result);
 ck_assert_int_eq(status, 1);
 
 #test s21__13
-s21_decimal min = {
-        .bits = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x80000000}};
+s21_decimal min = {.bits = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x80000000}};
 s21_decimal a = {{1, 0, 0, 0}};
 s21_decimal result;
 int status = s21_sub(min, a, &result);
@@ -117,7 +113,7 @@ ck_assert_int_eq(status, 2);
 s21_decimal a, b, result, expected;
 s21_set_decimal(&a, 3, 0, 0, 0, 0);
 s21_set_decimal(&b, 5, 0, 0, 0, 0);
-s21_set_decimal(&expected, 15, 0, 0, 0, 0); 
+s21_set_decimal(&expected, 15, 0, 0, 0, 0);
 int status = s21_mul(a, b, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
@@ -126,7 +122,7 @@ ck_assert(s21_is_equal(result, expected));
 s21_decimal a, b, result, expected;
 s21_set_decimal(&a, 3, 0, 0, 0, 1);
 s21_set_decimal(&b, 5, 0, 0, 0, 1);
-s21_set_decimal(&expected, 15, 0, 0, 0, 0); 
+s21_set_decimal(&expected, 15, 0, 0, 0, 0);
 int status = s21_mul(a, b, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
@@ -135,22 +131,20 @@ ck_assert(s21_is_equal(result, expected));
 s21_decimal a, b, result, expected;
 s21_set_decimal(&a, 3, 0, 0, 0, 0);
 s21_set_decimal(&b, 5, 0, 0, 0, 1);
-s21_set_decimal(&expected, 15, 0, 0, 0, 1); 
+s21_set_decimal(&expected, 15, 0, 0, 0, 1);
 int status = s21_mul(a, b, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
 
 #test s21__17
-s21_decimal max = {
-        .bits = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0}};
+s21_decimal max = {.bits = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0}};
 s21_decimal a = {{2, 0, 0, 0}};
 s21_decimal result;
 int status = s21_mul(max, a, &result);
 ck_assert_int_eq(status, 1);
 
 #test s21__18
-s21_decimal min = {
-        .bits = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x80000000}};
+s21_decimal min = {.bits = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x80000000}};
 s21_decimal a = {{2, 0, 0, 0}};
 s21_decimal result;
 int status = s21_mul(min, a, &result);
@@ -160,7 +154,7 @@ ck_assert_int_eq(status, 2);
 s21_decimal a, b, result, expected;
 s21_set_decimal(&a, 25, 0, 0, 0, 1);
 s21_set_decimal(&b, 25, 0, 0, 0, 0);
-s21_set_decimal(&expected, 625, 0, 0, 0, 1); 
+s21_set_decimal(&expected, 625, 0, 0, 0, 1);
 int status = s21_mul(a, b, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
@@ -266,23 +260,23 @@ ck_assert(s21_is_equal(result, expected));
 
 #test s21__31
 s21_decimal a, b, result, expected;
-s21_set_decimal(&a, UINT_MAX, UINT_MAX, UINT_MAX, 0, 0);
+s21_set_decimal(&a, MAX_UINT32_T, MAX_UINT32_T, MAX_UINT32_T, 0, 0);
 s21_set_decimal(&b, 1, 0, 0, 0, 0);
-s21_set_decimal(&expected, UINT_MAX, UINT_MAX, UINT_MAX, 0, 0);
+s21_set_decimal(&expected, MAX_UINT32_T, MAX_UINT32_T, MAX_UINT32_T, 0, 0);
 int status = s21_mul(a, b, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
 
 #test s21__32
 s21_decimal a, b, result;
-s21_set_decimal(&a, UINT_MAX, UINT_MAX, UINT_MAX, 0, 0);
+s21_set_decimal(&a, MAX_UINT32_T, MAX_UINT32_T, MAX_UINT32_T, 0, 0);
 s21_set_decimal(&b, 2, 0, 0, 0, 0);
 int status = s21_mul(a, b, &result);
 ck_assert_int_eq(status, 1);
 
 #test s21__33
 s21_decimal a, b, result;
-s21_set_decimal(&a, UINT_MAX, UINT_MAX, UINT_MAX, 0, 1);
+s21_set_decimal(&a, MAX_UINT32_T, MAX_UINT32_T, MAX_UINT32_T, 0, 1);
 s21_set_decimal(&b, 2, 0, 0, 0, 0);
 int status = s21_mul(a, b, &result);
 ck_assert_int_eq(status, 2);
@@ -311,7 +305,6 @@ s21_set_decimal(&a, 1, 0, 0, 0, 0);
 s21_set_decimal(&b, 4, 0, 0, 0, 0);
 s21_set_decimal(&expected, 25, 0, 0, 2, 0);
 int status = s21_div(a, b, &result);
-//s21_print_decimal(&result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
 
@@ -342,9 +335,9 @@ ck_assert(s21_is_equal(result, expected));
 
 #test s21__40
 s21_decimal a, b, result, expected;
-s21_set_decimal(&a, UINT_MAX, UINT_MAX, UINT_MAX, 0, 0);
+s21_set_decimal(&a, MAX_UINT32_T, MAX_UINT32_T, MAX_UINT32_T, 0, 0);
 s21_set_decimal(&b, 1, 0, 0, 0, 0);
-s21_set_decimal(&expected, UINT_MAX, UINT_MAX, UINT_MAX, 0, 0);
+s21_set_decimal(&expected, MAX_UINT32_T, MAX_UINT32_T, MAX_UINT32_T, 0, 0);
 int status = s21_div(a, b, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
@@ -355,8 +348,86 @@ s21_set_decimal(&a, 1, 0, 0, 0, 0);
 s21_set_decimal(&b, 3, 0, 0, 0, 0);
 int status = s21_div(a, b, &result);
 ck_assert_int_eq(status, 0);
-    
-// Проверяем что scale результата = 28 (максимальный)
+
 int result_scale = (result.bits[3] >> 16) & 0xFF;
-printf("scale = %d\n", result_scale);
 ck_assert_int_eq(result_scale, 28);
+
+#test s21__42
+s21_decimal a, b, result, expected;
+s21_set_decimal(&a, 5603, 0, 0, 10, 0);
+s21_set_decimal(&b, 3, 0, 0, 2, 0);
+s21_set_decimal(&expected, 300005603, 0, 0, 10, 0);
+int status = s21_add(a, b, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_is_equal(result, expected));
+
+#test s21__43
+s21_decimal a, b, result, expected;
+s21_set_decimal(&a, 5603, 0, 0, 10, 0);
+s21_set_decimal(&b, 3, 0, 0, 2, 0);
+s21_set_decimal(&expected, 299994397, 0, 0, 10, 1);
+int status = s21_sub(a, b, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_is_equal(result, expected));
+
+#test s21__44
+s21_decimal a, b, result, expected;
+s21_set_decimal(&a, 5603, 0, 0, 10, 0);
+s21_set_decimal(&b, 3, 0, 0, 2, 0);
+s21_set_decimal(&expected, 16809, 0, 0, 12, 0);
+int status = s21_mul(a, b, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_is_equal(result, expected));
+
+#test s21__45
+s21_decimal a, b, result, expected;
+s21_set_decimal(&a, 12, 0, 0, 10, 0);
+s21_set_decimal(&b, 3, 0, 0, 2, 0);
+s21_set_decimal(&expected, 4, 0, 0, 8, 0);
+int status = s21_div(a, b, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_is_equal(result, expected));
+
+#test s21__46
+s21_decimal a, b, result, expected;
+s21_set_decimal(&a, 5403, 0, 0, 10, 0);
+s21_set_decimal(&b, 3, 0, 0, 2, 0);
+s21_set_decimal(&expected, 1801, 0, 0, 8, 0);
+int status = s21_div(a, b, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_is_equal(result, expected));
+
+#test s21__47
+s21_decimal a, b, result;
+s21_set_decimal(&a, 5403, 0, 0, 10, 0);
+s21_set_decimal(&b, 0, 0, 0, 0, 1);
+int status = s21_div(a, b, &result);
+ck_assert_int_eq(status, 3);
+
+#test s21__48
+s21_decimal a, b, result, expected;
+s21_set_decimal(&a, 0, 0, 0, 0, 0);
+s21_set_decimal(&b, 3, 0, 0, 2, 0);
+s21_set_decimal(&expected, 0, 0, 0, 0, 0);
+int status = s21_div(a, b, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_is_equal(result, expected));
+
+#test s21__49
+s21_decimal a, b, result, expected;
+s21_set_decimal(&a, 101112, 12345, 6789, 0, 0);
+s21_set_decimal(&b, 101112, 12345, 6789, 0, 0);
+s21_set_decimal(&expected, 1, 0, 0, 0, 0);
+int status = s21_div(a, b, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_is_equal(result, expected));
+
+#test s21__50
+s21_decimal a, b, result, expected;
+s21_set_decimal(&a, 1, 0, 0, 0, 0);
+s21_set_decimal(&b, 1, 0, 0, 0, 0);
+s21_set_decimal(&expected, 1, 0, 0, 0, 0);
+int status = s21_mul(a, b, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_is_equal(result, expected));
+

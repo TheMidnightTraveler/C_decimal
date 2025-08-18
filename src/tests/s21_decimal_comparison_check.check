@@ -247,6 +247,13 @@ s21_set_decimal(&value_2, 0, 0, 0, 2, 0);
 int status = s21_is_less(value_1, value_2);
 ck_assert_int_eq(status, 0);
 
+#test s21_is_less_11
+s21_decimal value_1, value_2;
+s21_set_decimal(&value_1, 989, 0, 0, 2, 1);
+s21_set_decimal(&value_2, 987, 0, 0, 2, 1);
+
+int status = s21_is_less(value_1, value_2);
+ck_assert_int_eq(status, 1);
 
 
 

@@ -71,17 +71,17 @@ int s21_checking_zeros(s21_decimal value) {
 
 
 // выравнивание степеней для сложения и вычитания там просто уменьшить количество знаков после запятой и это делается изменением scale
-void s21_normalize_add_and_sub(s21_decimal *valuе_1, s21_decimal *valuе_2) {
-    int scale1 = s21_get_scale(valuе_1); // степень
-    int scale2 = s21_get_scale(valuе_2); // степень
+// void s21_normalize_add_and_sub(s21_decimal *valuе_1, s21_decimal *valuе_2) {
+//     int scale1 = s21_get_scale(valuе_1); // степень
+//     int scale2 = s21_get_scale(valuе_2); // степень
 
-    int scale = scale1 - scale2; //
-    if (scale > 0) {
-        s21_set_scale(valuе_1, (s21_get_scale(valuе_1) - abs(scale)));
-    } else {
-        s21_set_scale(valuе_2, (s21_get_scale(valuе_2) - abs(scale)));
-    }
-}
+//     int scale = scale1 - scale2; //
+//     if (scale > 0) {
+//         s21_set_scale(valuе_1, (s21_get_scale(valuе_1) - abs(scale)));
+//     } else {
+//         s21_set_scale(valuе_2, (s21_get_scale(valuе_2) - abs(scale)));
+//     }
+// }
 
 void s21_normalize(s21_decimal *valuе_1, s21_decimal *valuе_2) {
     int slace1 = s21_get_scale(valuе_1); // степень
@@ -106,7 +106,6 @@ void s21_normalize(s21_decimal *valuе_1, s21_decimal *valuе_2) {
         s21_set_scale(valuе_1, (s21_get_scale(valuе_1) + abs(slace)));
     }
 }
-
 
 // деление на 10 
 int s21_decimal_div_by10(s21_decimal *d) {
@@ -165,4 +164,14 @@ int s21_decimal_get_last_number(s21_decimal *d) {
         rem = cur % 10;
     }
     return (int)rem;
+}
+
+// битовый сдвиг влево
+void s21_left_shift(s21_decimal *d) {
+  uint32_t carry = 0;
+  for (int i = 0; i < 3; i++) {
+    uint32_t carry_1 = (d->bits[i] >> 31) & 1;
+    d->bits[i] = (d->bits[i] << 1) | carry;
+    carry = carry_1;
+  }
 }
