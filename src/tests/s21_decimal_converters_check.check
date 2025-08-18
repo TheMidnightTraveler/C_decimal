@@ -463,6 +463,15 @@ int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
 
+#test s21_from_float_to_decimal__29
+float src = 0.0012345678f;
+s21_decimal result, expected;
+s21_set_decimal(&expected, 1234568, 0, 0, 9, 0);
+
+int status = s21_from_float_to_decimal(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_is_equal(result, expected));
+
 /////////////////////////////////////////////////////////
 /////////////// s21_from_decimal_to_float ///////////////
 /////////////////////////////////////////////////////////
