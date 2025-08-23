@@ -1,34 +1,17 @@
 #include "s21_decimal.h"
 
-int main() {
-    // s21_decimal a, b, result, expected;
-    // s21_set_decimal(&a, 10, 0, 0, 2, 0);
-    // s21_set_decimal(&b, MAX_UINT32_T, MAX_UINT32_T, MAX_UINT32_T, 1, 0);
-    // s21_set_decimal(&expected, 0, 0, 0, 0, 0);
-    // int status = s21_add(a, b, &result);
+// int main() {
 
+//   s21_decimal a, b, result, expected;
+//   s21_set_decimal(&a, 0xFFFFFFFE, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
+//   s21_set_decimal(&b, 11, 0, 0, 1, 0);
+//   s21_set_decimal(&expected, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
+//   int status = s21_add(a, b , &result);
 
-  s21_decimal a, b, result, expected;
-  s21_set_decimal(&a, 0xFFFFFFFE, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
-  s21_set_decimal(&b, 11, 0, 0, 1, 0);
-  s21_set_decimal(&expected, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
-  int status = s21_add(a, b , &result);
-
-
-429496729.4
-        1.1
-429496730.5
-
-
-4294967294.0
-         1.1
-        95.1
-
-
-printf("status = %d\n", status);
-    s21_print_decimal(&result);
-    return 0;
-}
+//   printf("STATUS = %d\n", status);
+//   s21_print_decimal(&result);
+//   return 0;
+// }
 
 
 long double number_decimal(s21_decimal *src) {
@@ -37,7 +20,6 @@ long double number_decimal(s21_decimal *src) {
   value *= s21_get_sign(src) ? -1 : 1;
   return value;
 }
-
 
 int s21_big_decimal_div_by10(uint64_t *d) {
   uint64_t rem = 0;
@@ -49,32 +31,51 @@ int s21_big_decimal_div_by10(uint64_t *d) {
   return rem;
 } 
 
+void s21_mul_temp_by_10(uint64_t *temp) { // умножение на 10 
+  uint32_t carry = 0;
+
+  for (int i = 0; i < 6; i++) {
+    uint64_t res = (uint64_t)temp[i] * 10 + carry;
+    carry = (uint32_t)(res >> 32);
+    temp[i] = (uint32_t)res;
+  }
+} 
+
+int s21_normalize_temps(uint64_t *temp_1, uint64_t *temp_2, int scale_1, int scale_2) { // возвращает скейл
+  int result = scale_1;
+  int scale = scale_1 - scale_2;
+
+  if (scale > 0) {
+    for (int t = 0; t < abs(scale); t++) s21_mul_temp_by_10(temp_2);
+    result = scale_2 + abs(scale);
+  } else {
+    for (int t = 0; t < abs(scale); t++) s21_mul_temp_by_10(temp_1);
+    result = scale_1 + abs(scale);
+  }
+
+  return result;
+}
 
 int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
   int error_code = 0;
 
-  uint64_t temp_1[6];
-  uint64_t temp_2[6];
-  s21_set_decimal();
-  s21_normalize(&temp_1, &temp_2);  // Приводим к одной степени
+  // инициализируем временный переменные
+  uint64_t temp_1[6] = {(uint64_t)value_1.bits[0], (uint64_t)value_1.bits[1], (uint64_t)value_1.bits[2], 0, 0, 0};
+  uint64_t temp_2[6] = {(uint64_t)value_2.bits[0], (uint64_t)value_2.bits[1], (uint64_t)value_2.bits[2], 0, 0, 0};
 
-  s21_print_decimal(&value_1);
+  int scale = s21_normalize_temps(temp_1, temp_2, s21_get_scale(&value_1), s21_get_scale(&value_2));  // Приводим к одной степени
+
   int sign1 = s21_get_sign(&value_1);
   int sign2 = s21_get_sign(&value_2);
-  int scale = s21_get_scale(&value_1);
   
   s21_set_null(result);
 
   if (sign1 == sign2) {
     uint64_t temp[6] = {0};
 
-    for (int i = 0; i < 3; i++) {
-      uint64_t sum = (uint64_t)value_1.bits[i] + (uint64_t)value_2.bits[i];
-      temp[i] = (uint64_t)sum;
-    }
-
     for (int i = 0; i < 6; i++) {
-      printf("temp%d = %llu\n", i, temp[i]);
+      uint64_t sum = (uint64_t)temp_1[i] + (uint64_t)temp_2[i];
+      temp[i] = (uint64_t)sum;
     }
 
     for (int i = 0; i < 5; i++) {
@@ -82,45 +83,44 @@ int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
       temp[i] &= 0xFFFFFFFF;
     }
 
-    for (int i = 0; i < 6; i++) {
-      printf("temp%d = %llu\n", i, temp[i]);
-    }
-
-    int ostatok = 0;
+    double ostatok = 0;
     while ((temp[3] != 0 || temp[4] != 0 || temp[5] != 0) && scale > 0) { // !!
-      ostatok = s21_big_decimal_div_by10(temp);
-      printf("ostatok = %d\n", ostatok);
+      ostatok = (double)s21_big_decimal_div_by10(temp);
       scale--;
     }
-
       // for (int i = 0; i < 6; i++) {
       //   printf("temp%d = %llu\n", i, temp[i]);
       // }
 
-      if (temp[3] != 0 || temp[4] != 0 || temp[5] != 0) {
-        error_code = sign1 ? 2 : 1;  // переполнение
-      } else {
-        for (int i = 0; i < 3; i++) {
-          result->bits[i] = (uint32_t)temp[i];
-        }
-        result->bits[3] = (sign1 << 31) | (scale << 16);
+    if (temp[3] != 0 || temp[4] != 0 || temp[5] != 0) {
+      error_code = sign1 ? 2 : 1;  // переполнение
+    } else {
+      for (int i = 0; i < 3; i++) {
+        result->bits[i] = (uint32_t)temp[i];
       }
-      // банковское округление
-      // uint32_t rounded = 0;
-      if (ostatok > 0.5 + DBL_EPSILON) {
+      result->bits[3] = (sign1 << 31) | (scale << 16);
+    }
+
+    // если число максимальное лежит в результате и нужно сделать банковское округление
+    int flag_max_decimal = (result->bits[0] == MAX_UINT32_T) && (result->bits[1] == MAX_UINT32_T) && (result->bits[2] == MAX_UINT32_T);
+
+    if (ostatok/10 > 0.5 + DBL_EPSILON) {
+      if (flag_max_decimal) {
+        error_code = sign1 ? 2 : 1; 
+        // ошибка переполнения, возможно нужно обнулить результат
+      } else 
         result->bits[0] += 1;
-      } else if (ostatok >= 0.5 - DBL_EPSILON) {
+    } else if (ostatok/10 >= 0.5 - DBL_EPSILON) {
+      if (flag_max_decimal) {
+        error_code = sign1 ? 2 : 1; 
+      } else {
         int is_odd = result->bits[0] & 1;
         result->bits[0] += is_odd;
       }
-      // for (int i = 0; i < 6; i++) {
-      //   printf("temp%d = %llu\n", i, temp[i]);
-      // }
+    } 
+    
+    result->bits[3] = (sign1 << 31) | (scale << 16);
 
-    // if {
-    //   result->bits[3] = (sign1 << 31) | (scale << 16);
-    // }
-    // Разные знаки — по сути вычитание
   } else if (sign1 && !sign2) {
     s21_set_sign(&value_1, 0);
     error_code = s21_sub(value_2, value_1, result);

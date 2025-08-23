@@ -493,18 +493,5 @@ s21_set_decimal(&b, 11, 0, 0, 1, 0);
 s21_set_decimal(&expected, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
 int status = s21_add(a, b , &result);
 
-s21_print_decimal(&a);
-s21_print_decimal(&b);
-s21_print_decimal(&result);
-s21_print_decimal(&expected);
-
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
-
-
-
-
-______________________
-uint[] uintArray = decimal.GetBits(d).Select(i => (uint)i).ToArray();
-Console.WriteLine(d);
-Console.WriteLine(string.Join(", ", uintArray));
