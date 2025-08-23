@@ -56,6 +56,49 @@ int s21_normalize_temps(uint64_t *temp_1, uint64_t *temp_2, int scale_1, int sca
   return result;
 }
 
+
+
+void add_result(uint64_t *temp, int *scale, int *error_code, s21_decimal *result, int sign1) {
+  for (int i = 0; i < 5; i++) {
+    temp[i + 1] += temp[i] >> 32;
+    temp[i] &= 0xFFFFFFFF;
+  }
+
+  double ostatok = 0;
+  while ((temp[3] != 0 || temp[4] != 0 || temp[5] != 0) && *scale > 0) { // !!
+    ostatok = (double)s21_big_decimal_div_by10(temp);
+    *scale -= 1;
+  }
+
+  if (temp[3] != 0 || temp[4] != 0 || temp[5] != 0) {
+    *error_code = sign1 ? 2 : 1;  // переполнение
+  } else {
+    for (int i = 0; i < 3; i++) {
+      result->bits[i] = (uint32_t)temp[i];
+    }
+    result->bits[3] = (sign1 << 31) | (*scale << 16);
+  }
+
+  // если число максимальное лежит в результате и нужно сделать банковское округление
+  int flag_max_decimal = (result->bits[0] == MAX_UINT32_T) && (result->bits[1] == MAX_UINT32_T) && (result->bits[2] == MAX_UINT32_T);
+
+  if (ostatok/10 > 0.5 + DBL_EPSILON) {
+    if (flag_max_decimal) {
+      *error_code = sign1 ? 2 : 1; 
+      // ошибка переполнения, возможно нужно обнулить результат
+    } else 
+      result->bits[0] += 1;
+  } else if (ostatok/10 >= 0.5 - DBL_EPSILON) {
+    if (flag_max_decimal) {
+      *error_code = sign1 ? 2 : 1; 
+    } else {
+      int is_odd = result->bits[0] & 1;
+      result->bits[0] += is_odd;
+    }
+  } 
+
+}
+
 int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
   int error_code = 0;
 
@@ -78,46 +121,7 @@ int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
       temp[i] = (uint64_t)sum;
     }
 
-    for (int i = 0; i < 5; i++) {
-      temp[i + 1] += temp[i] >> 32;
-      temp[i] &= 0xFFFFFFFF;
-    }
-
-    double ostatok = 0;
-    while ((temp[3] != 0 || temp[4] != 0 || temp[5] != 0) && scale > 0) { // !!
-      ostatok = (double)s21_big_decimal_div_by10(temp);
-      scale--;
-    }
-      // for (int i = 0; i < 6; i++) {
-      //   printf("temp%d = %llu\n", i, temp[i]);
-      // }
-
-    if (temp[3] != 0 || temp[4] != 0 || temp[5] != 0) {
-      error_code = sign1 ? 2 : 1;  // переполнение
-    } else {
-      for (int i = 0; i < 3; i++) {
-        result->bits[i] = (uint32_t)temp[i];
-      }
-      result->bits[3] = (sign1 << 31) | (scale << 16);
-    }
-
-    // если число максимальное лежит в результате и нужно сделать банковское округление
-    int flag_max_decimal = (result->bits[0] == MAX_UINT32_T) && (result->bits[1] == MAX_UINT32_T) && (result->bits[2] == MAX_UINT32_T);
-
-    if (ostatok/10 > 0.5 + DBL_EPSILON) {
-      if (flag_max_decimal) {
-        error_code = sign1 ? 2 : 1; 
-        // ошибка переполнения, возможно нужно обнулить результат
-      } else 
-        result->bits[0] += 1;
-    } else if (ostatok/10 >= 0.5 - DBL_EPSILON) {
-      if (flag_max_decimal) {
-        error_code = sign1 ? 2 : 1; 
-      } else {
-        int is_odd = result->bits[0] & 1;
-        result->bits[0] += is_odd;
-      }
-    } 
+    add_result(temp, &scale, &error_code, result, sign1);
     
     result->bits[3] = (sign1 << 31) | (scale << 16);
 
