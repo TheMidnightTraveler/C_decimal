@@ -3,8 +3,8 @@
 // int main() {
 
 //   s21_decimal a, b, result, expected;
-//   s21_set_decimal(&a, 0xFFFFFFFE, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
-//   s21_set_decimal(&b, 11, 0, 0, 1, 0);
+//   s21_set_decimal(&a, MAX_UINT32_T - 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
+//   s21_set_decimal(&b, 5000001, 0, 0, 7, 0);
 //   s21_set_decimal(&expected, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
 //   int status = s21_add(a, b , &result);
 
@@ -63,11 +63,14 @@ void add_result(uint64_t *temp, int *scale, int *error_code, s21_decimal *result
     temp[i + 1] += temp[i] >> 32;
     temp[i] &= 0xFFFFFFFF;
   }
-
+  double flag_for_ostatok = 0;
   double ostatok = 0;
   while ((temp[3] != 0 || temp[4] != 0 || temp[5] != 0) && *scale > 0) { // !!
     ostatok = (double)s21_big_decimal_div_by10(temp);
     *scale -= 1;
+    if (*scale != 0 && ostatok != 0.0) {
+      flag_for_ostatok = 0.01;
+    }
   }
 
   if (temp[3] != 0 || temp[4] != 0 || temp[5] != 0) {
@@ -82,13 +85,13 @@ void add_result(uint64_t *temp, int *scale, int *error_code, s21_decimal *result
   // если число максимальное лежит в результате и нужно сделать банковское округление
   int flag_max_decimal = (result->bits[0] == MAX_UINT32_T) && (result->bits[1] == MAX_UINT32_T) && (result->bits[2] == MAX_UINT32_T);
 
-  if (ostatok/10 > 0.5 + DBL_EPSILON) {
+  if (ostatok/10 + flag_for_ostatok > 0.5 + DBL_EPSILON) {
     if (flag_max_decimal) {
       *error_code = sign1 ? 2 : 1; 
       // ошибка переполнения, возможно нужно обнулить результат
     } else 
       result->bits[0] += 1;
-  } else if (ostatok/10 >= 0.5 - DBL_EPSILON) {
+  } else if (ostatok/10 + flag_for_ostatok >= 0.5 - DBL_EPSILON) {
     if (flag_max_decimal) {
       *error_code = sign1 ? 2 : 1; 
     } else {

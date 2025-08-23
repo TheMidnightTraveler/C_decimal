@@ -495,3 +495,24 @@ int status = s21_add(a, b , &result);
 
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
+
+
+#test s21__57
+  s21_decimal a, b, result, expected;
+  s21_set_decimal(&a, MAX_UINT32_T - 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
+  s21_set_decimal(&b, 5000001, 0, 0, 7, 0);
+  s21_set_decimal(&expected, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
+  int status = s21_add(a, b , &result);
+
+  ck_assert_int_eq(status, 0);
+ck_assert(s21_is_equal(result, expected));
+
+#test s21__58
+  s21_decimal a, b, result, expected;
+  s21_set_decimal(&a, MAX_UINT32_T - 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
+  s21_set_decimal(&b, 5000000, 0, 0, 7, 0);
+  s21_set_decimal(&expected, 0xFFFFFFFF - 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
+  int status = s21_add(a, b , &result);
+
+  ck_assert_int_eq(status, 0);
+ck_assert(s21_is_equal(result, expected));
