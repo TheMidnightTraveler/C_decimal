@@ -73,11 +73,11 @@ int s21_is_greater_or_equal(s21_decimal value_1, s21_decimal value_2)  {  // >=
 
 int s21_is_equal(s21_decimal value_1, s21_decimal value_2) {  // ==
     int result = 1;
-
+    s21_normalize(&value_1, &value_2); 
     if (s21_checking_zeros(value_1) && s21_checking_zeros(value_1)) {
         result = 1;
     } else {
-        s21_normalize(&value_1, &value_2); // степень повышаем до большей чтобы сохранить точность
+        // степень повышаем до большей чтобы сохранить точность
         for (int i = 0; i < 4 && result; i++) {
             if (value_1.bits[i] != value_2.bits[i])
                 result = 0;

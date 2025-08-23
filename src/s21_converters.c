@@ -92,9 +92,16 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst) {
     int whole_length = (int)log10(buffer) + 1;
     int scale = 7 - whole_length;
 
+    // Увеличиваем scale на количество 0, между точкой и первой не нулевой
+    // цифрой, чтобы при `buffer *= pow(10, scale)` получить 7 цифр до точки
+    int zeros_after_point = whole_length;
+    while (buffer < pow(10, --zeros_after_point)) {
+      scale++;
+    }
+
     // Преобразуем buffer в формат 1234567.8.
-    // Если целая часть (whole_length) больше 7, то делим, а если меньше -
-    // умножаем
+    // Если целая часть (whole_length) больше 7, то делим,
+    // а если меньше - умножаем
     buffer *= pow(10, scale);
 
     // Т.к. whole_length может быть больше 7, то scale может стать отрицательным
@@ -102,6 +109,7 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst) {
     scale = scale < 0 ? 0 : scale;
 
     uint32_t significant7 = s21_double_banker_round(buffer);
+
     // Убираем лишние нули после точки
     while (scale > 0 && significant7 % 10 == 0) {
       significant7 /= 10.0;
@@ -131,8 +139,8 @@ int s21_from_decimal_to_int(s21_decimal src, int *dst) {
     s21_decimal_div_by10(&src);
   }
 
-  // При положительном src, whole будет ограничен INT_MAX (2147483647)
-  // При отрицательном - |INT_MIN| (-2147483648)
+  // При положительном src, whole будет ограничен INT_MAX
+  // При отрицательном - |INT_MIN|
   uint32_t limit = s21_get_sign(&src) ? INT_MIN : INT_MAX;
   uint32_t whole = src.bits[0];
   if (whole > limit || src.bits[1] != 0 || src.bits[2] != 0) {

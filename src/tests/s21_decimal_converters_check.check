@@ -1,3 +1,5 @@
+#include <limits.h>
+
 #include "../s21_decimal.h"
 
 #test s21_from_int_to_decimal__1
@@ -456,6 +458,15 @@ ck_assert(s21_is_equal(result, expected));
 float src = 1234566.5f;
 s21_decimal result, expected;
 s21_set_decimal(&expected, 1234566, 0, 0, 0, 0);
+
+int status = s21_from_float_to_decimal(src, &result);
+ck_assert_int_eq(status, 0);
+ck_assert(s21_is_equal(result, expected));
+
+#test s21_from_float_to_decimal__29
+float src = 0.0012345678f;
+s21_decimal result, expected;
+s21_set_decimal(&expected, 1234568, 0, 0, 9, 0);
 
 int status = s21_from_float_to_decimal(src, &result);
 ck_assert_int_eq(status, 0);

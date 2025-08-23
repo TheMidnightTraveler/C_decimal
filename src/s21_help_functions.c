@@ -83,28 +83,35 @@ int s21_checking_zeros(s21_decimal value) {
 //     }
 // }
 
-void s21_normalize(s21_decimal *valuе_1, s21_decimal *valuе_2) {
-    int slace1 = s21_get_scale(valuе_1); // степень
-    int slace2 = s21_get_scale(valuе_2); // степень
-    
-    // если степень превышает 28, то уменьшаем ее до 28
-    if (slace1 > 28) {
-        for (int t = 0; t < slace1 - 28; t++) slace1 = s21_decimal_div_by10(valuе_1);
-    } else if (slace2 > 28) {
-        for (int t = 0; t < slace2 - 28; t++) slace2 = s21_decimal_div_by10(valuе_2);
-    }
-    int slace = slace1 - slace2;
-    if (slace > 0) {
-        // printf("1\n");
-        // увеличиваем степень valuе_2 чтобы уравнять
-        for (int t = 0; t < abs(slace); t++) s21_mul_by10(valuе_2);
-        s21_set_scale(valuе_2, (s21_get_scale(valuе_2) + abs(slace)));
-    } else {
-        // printf("2\n");
-        // увеличиваем степень valuе_1 чтобы уравнять
-        for (int t = 0; t < abs(slace); t++) s21_mul_by10(valuе_1);\
-        s21_set_scale(valuе_1, (s21_get_scale(valuе_1) + abs(slace)));
-    }
+void s21_normalize(s21_decimal *value_1, s21_decimal *value_2) {
+  int slace1 = s21_get_scale(value_1);  // степень
+  int slace2 = s21_get_scale(value_2);  // степень
+
+  s21_decimal a = *value_1, b = *value_2;
+  // если степень превышает 28, то уменьшаем ее до 28
+  if (slace1 > 28) {
+    for (int t = 0; t < slace1 - 28; t++)
+      slace1 = s21_decimal_div_by10(value_1);
+  } else if (slace2 > 28) {
+    for (int t = 0; t < slace2 - 28; t++)
+      slace2 = s21_decimal_div_by10(value_2);
+  }
+  int slace = slace1 - slace2;
+  if (slace > 0) {
+    // printf("1\n");
+    // увеличиваем степень value_2 чтобы уравнять
+    for (int t = 0; t < abs(slace); t++) 
+      if(!s21_mul_by10(&a) && !s21_mul_by10(&b))
+              s21_mul_by10(value_2);
+    s21_set_scale(value_2, (s21_get_scale(value_2) + abs(slace)));
+  } else {
+    // printf("2\n");
+    // увеличиваем степень value_1 чтобы уравнять
+    for (int t = 0; t < abs(slace); t++)
+      if(!s21_mul_by10(&a) && !s21_mul_by10(&b))
+              s21_mul_by10(value_1);
+    s21_set_scale(value_1, (s21_get_scale(value_1) + abs(slace)));
+  }
 }
 
 // деление на 10 
