@@ -36,7 +36,7 @@ test: test_$(NAME_TEST_CONVERTERS)  test_$(NAME_TEST_COMPARISON) test_$(NAME_TES
 
 test_$(NAME_TEST_CONVERTERS): 
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.check > tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c
-	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c  s21_$(NAME_TEST_CONVERTERS).c s21_help_functions.c  s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
+	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c  s21_$(NAME_TEST_CONVERTERS).c s21_help_functions.c  s21_$(NAME_TEST_ARITHMETIC).c s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
 	./s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
 
 
@@ -47,12 +47,12 @@ test_$(NAME_TEST_ARITHMETIC):
 
 test_$(NAME_TEST_COMPARISON): 
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.check > tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c
-	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c  s21_$(NAME_TEST_COMPARISON).c s21_help_functions.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_COMPARISON)_check.o
+	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c  s21_$(NAME_TEST_COMPARISON).c s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_COMPARISON)_check.o
 	./s21_decimal_$(NAME_TEST_COMPARISON)_check.o
 
 test_$(NAME_TEST_OTHER_FUNCTIONS): 
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.check > tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c
-	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c  s21_$(NAME_TEST_OTHER_FUNCTIONS).c s21_help_functions.c s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.o
+	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c  s21_$(NAME_TEST_OTHER_FUNCTIONS).c s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.o
 	./s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.o
 
 gcov_report: gcov_report_$(NAME_TEST_ARITHMETIC) gcov_report_$(NAME_TEST_CONVERTERS) gcov_report_$(NAME_TEST_OTHER_FUNCTIONS) gcov_report_$(NAME_TEST_COMPARISON)
@@ -62,7 +62,7 @@ gcov_report: gcov_report_$(NAME_TEST_ARITHMETIC) gcov_report_$(NAME_TEST_CONVERT
 
 gcov_report_$(NAME_TEST_CONVERTERS):
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.check > tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c
-	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c  s21_$(NAME_TEST_CONVERTERS).c s21_$(NAME_TEST_COMPARISON).c  s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_CONVERTERS)_check.out
+	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c  s21_$(NAME_TEST_CONVERTERS).c s21_$(NAME_TEST_COMPARISON).c  s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_CONVERTERS)_check.out
 	./s21_decimal_$(NAME_TEST_CONVERTERS)_check.out
 	lcov -t "$(NAME_TEST_CONVERTERS)" -o ./$(NAME_TEST_CONVERTERS).info -c -d .
 
@@ -74,7 +74,7 @@ gcov_report_$(NAME_TEST_ARITHMETIC):
 
 gcov_report_$(NAME_TEST_COMPARISON):
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.check > tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c
-	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c  s21_$(NAME_TEST_COMPARISON).c s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_COMPARISON)_check.out
+	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c  s21_$(NAME_TEST_COMPARISON).c s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_COMPARISON)_check.out
 	./s21_decimal_$(NAME_TEST_COMPARISON)_check.out
 	lcov -t "$(NAME_TEST_COMPARISON)" -o ./$(NAME_TEST_COMPARISON).info -c -d .
 # 	если отдельно хочется проверить файл на покрытие, строки ниже раскомментировать можно
@@ -84,7 +84,7 @@ gcov_report_$(NAME_TEST_COMPARISON):
 
 gcov_report_$(NAME_TEST_OTHER_FUNCTIONS): 
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.check > tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c
-	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c  s21_$(NAME_TEST_OTHER_FUNCTIONS).c s21_help_functions.c  s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.out
+	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c  s21_$(NAME_TEST_OTHER_FUNCTIONS).c s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c  s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.out
 	./s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.out
 	lcov -t "$(NAME_TEST_OTHER_FUNCTIONS)" -o ./$(NAME_TEST_OTHER_FUNCTIONS).info -c -d .
 
