@@ -15,7 +15,6 @@
 //     // printf("status = %d\n", status);
 //     // printf("result = %d\nexpected = %d\n", result, expected);
 
-
 //     //              из инта в дец
 //     // s21_decimal result, expected;
 //     // s21_set_null(&result);
@@ -28,7 +27,6 @@
 //     // s21_print_decimal(&result);
 //     // printf("expected:\n");
 //     // s21_print_decimal(&expected);
-
 
 //                 //  из float в дец
 //     s21_decimal result, expected;
@@ -43,8 +41,6 @@
 //     printf("expected:\n");
 //     s21_print_decimal(&expected);
 
-
-
 //     //              из дец в флоат
 //     // s21_decimal a;
 //     // s21_set_decimal(&a, 123456789, 0, 0, 3, 0);
@@ -54,7 +50,6 @@
 
 //     // printf("status = %d\n", status);
 //     // printf("number = %f\nexpected = %f\n", number, expected);
-
 
 //     return 0;
 // }
