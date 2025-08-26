@@ -40,24 +40,24 @@ int s21_checking_zeros(s21_decimal value) {
   return result;
 }
 
-void s21_normalize(s21_decimal *valuе_1, s21_decimal *valuе_2) {
-  int slace1 = s21_get_scale(valuе_1);
-  int slace2 = s21_get_scale(valuе_2);
+void s21_normalize(s21_decimal *value_1, s21_decimal *value_2) {
+  int slace1 = s21_get_scale(value_1);
+  int slace2 = s21_get_scale(value_2);
 
   if (slace1 > 28) {
     for (int t = 0; t < slace1 - 28; t++)
-      slace1 = s21_decimal_div_by10(valuе_1);
+      slace1 = s21_decimal_div_by10(value_1);
   } else if (slace2 > 28) {
     for (int t = 0; t < slace2 - 28; t++)
-      slace2 = s21_decimal_div_by10(valuе_2);
+      slace2 = s21_decimal_div_by10(value_2);
   }
   int slace = slace1 - slace2;
   if (slace > 0) {
-    for (int t = 0; t < abs(slace); t++) s21_mul_by10(valuе_2);
-    s21_set_scale(valuе_2, (s21_get_scale(valuе_2) + abs(slace)));
+    for (int t = 0; t < abs(slace); t++) s21_mul_by10(value_2);
+    s21_set_scale(value_2, (s21_get_scale(value_2) + abs(slace)));
   } else {
-    for (int t = 0; t < abs(slace); t++) s21_mul_by10(valuе_1);
-    s21_set_scale(valuе_1, (s21_get_scale(valuе_1) + abs(slace)));
+    for (int t = 0; t < abs(slace); t++) s21_mul_by10(value_1);
+    s21_set_scale(value_1, (s21_get_scale(value_1) + abs(slace)));
   }
 }
 
@@ -166,7 +166,7 @@ int s21_normalize_temps(uint64_t *temp_1, uint64_t *temp_2, int scale_1,
   return result;
 }
 
-void add_result(uint64_t *temp, int *scale, int *error_code,
+void s21_add_result(uint64_t *temp, int *scale, int *error_code,
                 s21_decimal *result, int sign1) {
   for (int i = 0; i < 5; i++) {
     temp[i + 1] += temp[i] >> 32;

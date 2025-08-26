@@ -92,8 +92,8 @@ valgrind:
 	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.c  s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c  s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_ARITHMETIC)_check.o
 	valgrind --trace-children=yes --track-fds=yes --leak-check=full --show-leak-kinds=all --track-origins=yes ./s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.check > tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c
-	$(CC) -g $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c s21_decimal.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_COMPARISON)_check.o
 	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c  s21_$(NAME_TEST_COMPARISON).c s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_COMPARISON)_check.o
+	valgrind --trace-children=yes --track-fds=yes --leak-check=full --show-leak-kinds=all --track-origins=yes ./s21_decimal_$(NAME_TEST_COMPARISON)_check.o
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.check > tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c
 	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c  s21_$(NAME_TEST_OTHER_FUNCTIONS).c s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.o
 	valgrind --trace-children=yes --track-fds=yes --leak-check=full --show-leak-kinds=all --track-origins=yes ./s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.o

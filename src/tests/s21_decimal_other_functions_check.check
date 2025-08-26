@@ -70,7 +70,6 @@ int status = s21_floor(value, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
 
-
 #test s21_truncate_1
 s21_decimal value, result, expected;
 s21_set_decimal(&value, 987, 0, 0, 2, 0);
@@ -130,9 +129,6 @@ s21_set_decimal(&expected, 0, 0, 0, 0, 0);
 int status = s21_truncate(value, &result);
 ck_assert_int_eq(status, 1);
 ck_assert(s21_is_equal(result, expected));
-
-
-
 
 #test s21_round_1
 s21_decimal value, result, expected;
@@ -203,8 +199,6 @@ s21_set_decimal(&expected, 2369172680, 4154504685, 4294, 0, 1);
 int status = s21_round(value, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
-
-
 
 #test s21_negate_1
 s21_decimal value, result, expected;

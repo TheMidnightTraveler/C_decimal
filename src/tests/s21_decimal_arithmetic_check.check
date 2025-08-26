@@ -490,29 +490,25 @@ ck_assert(s21_is_equal(result, expected));
 
 
 #test s21__57
-  s21_decimal a, b, result, expected;
-  s21_set_decimal(&a, UINT32_MAX - 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
-  s21_set_decimal(&b, 5000001, 0, 0, 7, 0);
-  s21_set_decimal(&expected, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
-  int status = s21_add(a, b , &result);
+s21_decimal a, b, result, expected;
+s21_set_decimal(&a, UINT32_MAX - 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
+s21_set_decimal(&b, 5000001, 0, 0, 7, 0);
+s21_set_decimal(&expected, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
+int status = s21_add(a, b , &result);
 
-  ck_assert_int_eq(status, 0);
+ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
 
 #test s21__58
-  s21_decimal a, b, result, expected;
-  s21_set_decimal(&a, UINT32_MAX - 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
-  s21_set_decimal(&b, 5000000, 0, 0, 7, 0);
-  s21_set_decimal(&expected, 0xFFFFFFFF - 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
-  int status = s21_add(a, b , &result);
+s21_decimal a, b, result, expected;
+s21_set_decimal(&a, UINT32_MAX - 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
+s21_set_decimal(&b, 5000000, 0, 0, 7, 0);
+s21_set_decimal(&expected, 0xFFFFFFFF - 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
+int status = s21_add(a, b , &result);
 
-  ck_assert_int_eq(status, 0);
+ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
 
-
-///////////////
-// Вычитание //
-///////////////
 #test s21__59
 s21_decimal a, b, result, expected;
 s21_set_decimal(&a, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
@@ -553,9 +549,6 @@ int status = s21_sub(a, b , &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
 
-///////////////
-// Умножение //
-///////////////
 #test s21__63
 s21_decimal a, b, result, expected;
 s21_set_decimal(&a, 536870923, 2085225666, 1084202172, 1, 0); // 2000000000000000000000000000.1
@@ -596,9 +589,6 @@ int status = s21_mul(a, b , &result);
 ck_assert_int_eq(status, 0);
 ck_assert(s21_is_equal(result, expected));
 
-/////////////
-// Деление //
-/////////////
 #test s21__67
 s21_decimal a, b, result, expected;
 s21_set_decimal(&a, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
@@ -681,4 +671,3 @@ s21_set_decimal(&a, 0xFFFFFFFF + 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 1);
 s21_set_decimal(&b, 50000000, 0, 0, 7, 1);
 int status = s21_sub(a, b, &result);
 ck_assert_int_eq(status, 2);
-

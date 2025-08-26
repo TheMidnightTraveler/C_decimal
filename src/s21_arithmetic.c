@@ -32,7 +32,7 @@ int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
       temp[i] = (uint64_t)sum;
     }
 
-    add_result(temp, &scale, &error_code, result, sign1);
+    s21_add_result(temp, &scale, &error_code, result, sign1);
 
     result->bits[3] = (sign1 << 31) | (scale << 16);
 
@@ -81,7 +81,7 @@ int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
         uint64_t sub = (uint64_t)temp_1[i] - (uint64_t)temp_2[i];
         temp[i] = (uint64_t)sub;
       }
-      add_result(temp, &scale, &error_code, result, sign1);
+      s21_add_result(temp, &scale, &error_code, result, sign1);
       result->bits[3] = (sign1 << 31) | (scale << 16);
     }
   } else if (sign1 != sign2) {
@@ -121,7 +121,7 @@ int s21_mul(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
     temp[i] &= 0xFFFFFFFF;
   }
 
-  add_result(temp, &result_scale, &error_code, result, result_sign);
+  s21_add_result(temp, &result_scale, &error_code, result, result_sign);
   result->bits[3] = (result_sign << 31) | (result_scale << 16);
 
   return error_code;

@@ -15,7 +15,7 @@ int s21_floor(s21_decimal value, s21_decimal *result) {
     for (int i = 0; i < scale - 1; i++) {
       if (s21_decimal_get_last_number(result) != 0) {
         flag_number_not_zerro = 1;
-      };
+      }
       s21_decimal_div_by10(result);
     }
 

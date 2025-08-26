@@ -5,7 +5,6 @@
 #include <limits.h>
 #include <math.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
 
 typedef struct {
@@ -53,7 +52,7 @@ void s21_big_dec_mul_by_10(uint64_t *temp);
 void s21_left_shift(s21_decimal *d);
 int s21_normalize_temps(uint64_t *temp_1, uint64_t *temp_2, int scale_1,
                         int scale_2);
-void add_result(uint64_t *temp, int *scale, int *error_code,
+void s21_add_result(uint64_t *temp, int *scale, int *error_code,
                 s21_decimal *result, int sign1);
 void s21_long_div(s21_decimal dividend, s21_decimal divisor,
                   s21_decimal *result, int scale1, int scale2, int *scale_diff);
