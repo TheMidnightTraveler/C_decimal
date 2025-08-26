@@ -77,10 +77,6 @@ gcov_report_$(NAME_TEST_COMPARISON):
 	$(CC) $(CFFLAGS) --coverage tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c  s21_$(NAME_TEST_COMPARISON).c s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c $(FLAGS_TEST) -o ./s21_decimal_$(NAME_TEST_COMPARISON)_check.out
 	./s21_decimal_$(NAME_TEST_COMPARISON)_check.out
 	lcov -t "$(NAME_TEST_COMPARISON)" -o ./$(NAME_TEST_COMPARISON).info -c -d .
-# 	если отдельно хочется проверить файл на покрытие, строки ниже раскомментировать можно
-# 	lcov -a $(NAME_TEST_COMPARISON).info -o total.info
-# 	genhtml -o report/ total.info
-# 	open report/index.html
 
 gcov_report_$(NAME_TEST_OTHER_FUNCTIONS): 
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.check > tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c
@@ -90,18 +86,14 @@ gcov_report_$(NAME_TEST_OTHER_FUNCTIONS):
 
 valgrind:
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.check > tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c
-	$(CC) -g $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c s21_decimal.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
+	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_CONVERTERS)_check.c  s21_$(NAME_TEST_CONVERTERS).c s21_help_functions.c  s21_$(NAME_TEST_ARITHMETIC).c s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
 	valgrind --trace-children=yes --track-fds=yes --leak-check=full --show-leak-kinds=all --track-origins=yes ./s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.check > tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.c
-	$(CC) -g $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.c s21_decimal.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_ARITHMETIC)_check.o
+	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_ARITHMETIC)_check.c  s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c  s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_ARITHMETIC)_check.o
 	valgrind --trace-children=yes --track-fds=yes --leak-check=full --show-leak-kinds=all --track-origins=yes ./s21_decimal_$(NAME_TEST_CONVERTERS)_check.o
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.check > tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c
 	$(CC) -g $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c s21_decimal.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_COMPARISON)_check.o
-	valgrind --trace-children=yes --track-fds=yes --leak-check=full --show-leak-kinds=all --track-origins=yes ./s21_decimal_$(NAME_TEST_COMPARISON)_check.o
+	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_COMPARISON)_check.c  s21_$(NAME_TEST_COMPARISON).c s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_COMPARISON)_check.o
 	checkmk clean_mode=1 tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.check > tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c
-	$(CC) -g $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c s21_decimal.c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.o
+	$(CC) $(CFFLAGS) tests/s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.c  s21_$(NAME_TEST_OTHER_FUNCTIONS).c s21_$(NAME_TEST_ARITHMETIC).c s21_help_functions.c s21_$(NAME_TEST_COMPARISON).c $(FLAGS_TEST) -o s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.o
 	valgrind --trace-children=yes --track-fds=yes --leak-check=full --show-leak-kinds=all --track-origins=yes ./s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS)_check.o
-
-proverka:
-	$(CC) s21_$(NAME_TEST_CONVERTERS).c s21_$(NAME_TEST_ARITHMETIC).c s21_$(NAME_TEST_COMPARISON).c s21_$(NAME_TEST_OTHER_FUNCTIONS).c s21_help_functions.c -o new.o
-	./new.o
