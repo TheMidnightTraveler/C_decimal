@@ -41,7 +41,7 @@ void s21_set_scale(s21_decimal *d, int scale);
 int s21_get_sign(s21_decimal *d);
 int s21_get_scale(s21_decimal *d);
 int s21_checking_zeros(s21_decimal value);
-void s21_normalize(s21_decimal *valuе_1, s21_decimal *valuе_2);
+void s21_normalize(s21_decimal *value_1, s21_decimal *value_2);
 int s21_decimal_div_by10(s21_decimal *d);
 int s21_mul_by10(s21_decimal *d);
 uint32_t s21_double_banker_round(double d);
@@ -53,7 +53,7 @@ void s21_left_shift(s21_decimal *d);
 int s21_normalize_temps(uint64_t *temp_1, uint64_t *temp_2, int scale_1,
                         int scale_2);
 void s21_add_result(uint64_t *temp, int *scale, int *error_code,
-                s21_decimal *result, int sign1);
+                    s21_decimal *result, int sign1);
 void s21_long_div(s21_decimal dividend, s21_decimal divisor,
                   s21_decimal *result, int scale1, int scale2, int *scale_diff);
 #endif

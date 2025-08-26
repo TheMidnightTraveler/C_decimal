@@ -167,7 +167,7 @@ int s21_normalize_temps(uint64_t *temp_1, uint64_t *temp_2, int scale_1,
 }
 
 void s21_add_result(uint64_t *temp, int *scale, int *error_code,
-                s21_decimal *result, int sign1) {
+                    s21_decimal *result, int sign1) {
   for (int i = 0; i < 5; i++) {
     temp[i + 1] += temp[i] >> 32;
     temp[i] &= 0xFFFFFFFF;
