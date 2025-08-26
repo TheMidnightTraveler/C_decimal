@@ -538,3 +538,12 @@ s21_set_decimal(&src, 12345665, 0, 0, 1, 0);
 int status = s21_from_decimal_to_float(src, &result);
 ck_assert_int_eq(status, 0);
 ck_assert(result == expected);
+
+#test s21_from_decimal_to_float__8
+float expected = 1234566.5f, result = 0.0f;
+s21_decimal src;
+s21_set_decimal(&src, 12345665, 0, 0, 29, 0);
+
+int status = s21_from_decimal_to_float(src, &result);
+ck_assert_int_eq(status, 1);
+ck_assert(result != expected);

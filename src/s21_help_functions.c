@@ -187,6 +187,14 @@ int s21_normalize_temps(uint64_t *temp_1, uint64_t *temp_2, int scale_1,
   int result = scale_1;
   int scale = scale_1 - scale_2;
 
+  if (scale_1 > 28) {
+    for (int t = 0; t < scale_1 - 28; t++)
+      s21_big_decimal_div_by10(temp_1);
+  } else if (scale_2 > 28) {
+    for (int t = 0; t < scale_2 - 28; t++)
+      s21_big_decimal_div_by10(temp_2);
+  }
+
   if (scale > 0) {
     for (int t = 0; t < abs(scale); t++) s21_big_dec_mul_by_10(temp_2);
     result = scale_2 + abs(scale);
@@ -287,6 +295,27 @@ void s21_long_div(s21_decimal dividend, s21_decimal divisor,
         m = 1 << (i % 32);
         quotient.bits[i / 32] |= m;
       }
+    }
+
+    /**
+     * Банковское округление
+     *
+     * После деления `remainder` равен числителю остатка.
+     * Например: 5 / 2 = 2.5 или 2.(1/2), где числитель 1 в 1/2 - `remainder`.
+     * Из этого следует, что остаток от деления:
+     *  = 0.5, если 2*`remainder` == `divisor`
+     *  > 0.5, если 2*`remainder` > `divisor`
+     *  < 0.5, если 2*`remainder` < `divisor`
+     */
+    s21_add(remainder, remainder, &remainder);  // 2*`remainder`
+
+    // Увеличиваем результат на 1, если остаток больше 0.5 или
+    // остаток равен 0.5 и результат не четное
+    if (s21_is_greater(remainder, divisor) ||
+        (s21_is_equal(remainder, divisor) && quotient.bits[0] & 1)) {
+      s21_decimal one;
+      s21_set_decimal(&one, 1, 0, 0, 0, 0);
+      s21_add(quotient, one, &quotient);
     }
 
     *result = quotient;

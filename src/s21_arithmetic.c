@@ -4,12 +4,14 @@
 
 // s21_decimal a, b, result, expected;
 // s21_set_decimal(&a, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0);
-// s21_set_decimal(&b, 2, 0, 0, 0, 0);
-// s21_set_decimal(&expected, 0, 0, 2147483648, 0, 0); //
-// 39614081257132168796771975168 int status = s21_div(a, b , &result);
+// s21_set_decimal(&b, 2000001, 0, 0, 6, 0);
+// s21_set_decimal(&expected, 2011714430, 1111163318, 2147482574, 0, 0); // 39614061450101443746050102142
+// // 39614061450101443746050
+// int status = s21_div(a, b , &result);
 
 //   printf("STATUS = %d\n", status);
 //   s21_print_decimal(&result);
+//   s21_print_decimal(&expected);
 //   return 0;
 // }
 
