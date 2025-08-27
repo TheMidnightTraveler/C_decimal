@@ -64,7 +64,6 @@ int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
 
   int scale = s21_normalize_temps(temp_1, temp_2, s21_get_scale(&value_1),
                                   s21_get_scale(&value_2));
-
   int sign1 = s21_get_sign(&value_1);
   int sign2 = s21_get_sign(&value_2);
   s21_set_null(result);

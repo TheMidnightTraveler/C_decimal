@@ -40,27 +40,6 @@ int s21_checking_zeros(s21_decimal value) {
   return result;
 }
 
-void s21_normalize(s21_decimal *value_1, s21_decimal *value_2) {
-  int slace1 = s21_get_scale(value_1);
-  int slace2 = s21_get_scale(value_2);
-
-  if (slace1 > 28) {
-    for (int t = 0; t < slace1 - 28; t++)
-      slace1 = s21_decimal_div_by10(value_1);
-  } else if (slace2 > 28) {
-    for (int t = 0; t < slace2 - 28; t++)
-      slace2 = s21_decimal_div_by10(value_2);
-  }
-  int slace = slace1 - slace2;
-  if (slace > 0) {
-    for (int t = 0; t < abs(slace); t++) s21_mul_by10(value_2);
-    s21_set_scale(value_2, (s21_get_scale(value_2) + abs(slace)));
-  } else {
-    for (int t = 0; t < abs(slace); t++) s21_mul_by10(value_1);
-    s21_set_scale(value_1, (s21_get_scale(value_1) + abs(slace)));
-  }
-}
-
 int s21_decimal_div_by10(s21_decimal *d) {
   uint64_t rem = 0;
   for (int i = 2; i >= 0; --i) {
@@ -174,10 +153,12 @@ void s21_add_result(uint64_t *temp, int *scale, int *error_code,
   }
   double flag_for_ostatok = 0;
   double ostatok = 0;
-  while ((temp[3] != 0 || temp[4] != 0 || temp[5] != 0) && *scale > 0) {
+  while (((temp[3] != 0 || temp[4] != 0 || temp[5] != 0) && *scale > 0) ||
+         *scale > 28) {
     ostatok = (double)s21_big_decimal_div_by10(temp);
     *scale -= 1;
-    if (*scale != 0 && ostatok != 0.0) {
+    if (*scale != 0 && ostatok != 0.0 &&
+        (temp[3] != 0 || temp[4] != 0 || temp[5] != 0)) {
       flag_for_ostatok = 0.01;
     }
   }
@@ -194,7 +175,6 @@ void s21_add_result(uint64_t *temp, int *scale, int *error_code,
   int flag_max_decimal = (result->bits[0] == UINT32_MAX) &&
                          (result->bits[1] == UINT32_MAX) &&
                          (result->bits[2] == UINT32_MAX);
-
   if (ostatok / 10 + flag_for_ostatok > 0.5 + DBL_EPSILON) {
     if (flag_max_decimal) {
       *error_code = sign1 ? 2 : 1;

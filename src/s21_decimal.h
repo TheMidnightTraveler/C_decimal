@@ -41,7 +41,6 @@ void s21_set_scale(s21_decimal *d, int scale);
 int s21_get_sign(s21_decimal *d);
 int s21_get_scale(s21_decimal *d);
 int s21_checking_zeros(s21_decimal value);
-void s21_normalize(s21_decimal *value_1, s21_decimal *value_2);
 int s21_decimal_div_by10(s21_decimal *d);
 int s21_mul_by10(s21_decimal *d);
 uint32_t s21_double_banker_round(double d);

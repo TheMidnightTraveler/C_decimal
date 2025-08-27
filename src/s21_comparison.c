@@ -17,7 +17,7 @@ int s21_is_less(s21_decimal value_1, s21_decimal value_2) {
                         0};
 
   s21_normalize_temps(temp_1, temp_2, s21_get_scale(&value_1),
-                                  s21_get_scale(&value_2));
+                      s21_get_scale(&value_2));
 
   int sign1 = s21_get_sign(&value_1);
   int sign2 = s21_get_sign(&value_2);
@@ -84,9 +84,8 @@ int s21_is_equal(s21_decimal value_1, s21_decimal value_2) {
                         0,
                         0};
 
-  
   s21_normalize_temps(temp_1, temp_2, s21_get_scale(&value_1),
-                                  s21_get_scale(&value_2));
+                      s21_get_scale(&value_2));
 
   int sign1 = s21_get_sign(&value_1);
   int sign2 = s21_get_sign(&value_2);
@@ -99,8 +98,8 @@ int s21_is_equal(s21_decimal value_1, s21_decimal value_2) {
     for (int i = 0; i < 5 && result; i++) {
       if (temp_1[i] != temp_2[i]) {
         result = 0;
+      }
     }
-  }
   }
   return result;
 }
