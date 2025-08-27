@@ -27,14 +27,17 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst) {
     double buffer = fabs((double)src);
     int whole_length = (int)log10(buffer) + 1;
     int scale = 7 - whole_length;
+    scale = scale > 28 ? 28 : scale;
+
     int zeros_after_point = whole_length;
-    while (buffer < pow(10, --zeros_after_point)) {
+    while (buffer < pow(10, --zeros_after_point) && scale < 28) {
       scale++;
     }
 
     buffer *= pow(10, scale);
 
     scale = scale < 0 ? 0 : scale;
+
     uint32_t significant7 = s21_double_banker_round(buffer);
 
     while (scale > 0 && significant7 % 10 == 0) {
@@ -43,6 +46,7 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst) {
     }
 
     dst->bits[0] = significant7;
+
     for (int i = 0; i < whole_length - 7; i++) {
       s21_mul_by10(dst);
     }
@@ -87,6 +91,7 @@ int s21_from_decimal_to_float(s21_decimal src, float *dst) {
 
     value /= pow(10, s21_get_scale(&src));
     value *= s21_get_sign(&src) ? -1 : 1;
+
     *dst = value;
   }
 

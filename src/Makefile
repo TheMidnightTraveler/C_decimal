@@ -15,12 +15,14 @@ endif
 
 all: s21_decimal.a
 
+
 s21_decimal.a:
 	$(CC) $(CFFLAGS) -c s21_$(NAME_TEST_CONVERTERS).c -o s21_decimal_$(NAME_TEST_CONVERTERS).o
 	$(CC) $(CFFLAGS) -c s21_$(NAME_TEST_ARITHMETIC).c -o s21_decimal_$(NAME_TEST_ARITHMETIC).o
 	$(CC) $(CFFLAGS) -c s21_$(NAME_TEST_COMPARISON).c -o s21_decimal_$(NAME_TEST_COMPARISON).o
 	$(CC) $(CFFLAGS) -c s21_$(NAME_TEST_OTHER_FUNCTIONS).c -o s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS).o
-	ar rcs s21_decimal.a s21_decimal_$(NAME_TEST_CONVERTERS).o s21_decimal_$(NAME_TEST_ARITHMETIC).o s21_decimal_$(NAME_TEST_COMPARISON).o s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS).o
+	$(CC) $(CFFLAGS) -c s21_help_functions.c -o s21_decimal_help_functions.o
+	ar rcs s21_decimal.a s21_decimal_$(NAME_TEST_CONVERTERS).o s21_decimal_$(NAME_TEST_ARITHMETIC).o s21_decimal_$(NAME_TEST_COMPARISON).o s21_decimal_$(NAME_TEST_OTHER_FUNCTIONS).o s21_decimal_help_functions.o
 
 clean:
 	rm -rf *.o 
